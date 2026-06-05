@@ -1,0 +1,1298 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="QuanLyDeTaiNCKHModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BaoCaoTienDo">
+          <Key>
+            <PropertyRef Name="MaBaoCao" />
+          </Key>
+          <Property Name="MaBaoCao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaDeTai" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="KyBaoCao" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="NoiDungBaoCao" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="FileDinhKem" Type="varchar" MaxLength="255" />
+          <Property Name="NgayNop" Type="datetime" />
+          <Property Name="MaGVNhanXet" Type="varchar" MaxLength="20" />
+          <Property Name="NhanXet" Type="nvarchar(max)" />
+          <Property Name="DiemTienDo" Type="decimal" Precision="4" Scale="2" />
+          <Property Name="TrangThai" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="BaoCaoTongKet">
+          <Key>
+            <PropertyRef Name="MaBaoCaoTongKet" />
+          </Key>
+          <Property Name="MaBaoCaoTongKet" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaDeTai" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="TenFileBaoCao" Type="varchar" MaxLength="255" />
+          <Property Name="TenFileSanPham" Type="varchar" MaxLength="255" />
+          <Property Name="NgayNop" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ChuyenNganh">
+          <Key>
+            <PropertyRef Name="MaChuyenNganh" />
+          </Key>
+          <Property Name="MaChuyenNganh" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenChuyenNganh" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="MoTa" Type="nvarchar" MaxLength="500" />
+          <Property Name="TrangThai" Type="bit" />
+          <Property Name="NgayTao" Type="datetime" />
+        </EntityType>
+        <EntityType Name="DanhGiaHoiDong">
+          <Key>
+            <PropertyRef Name="MaHoiDong" />
+            <PropertyRef Name="MaDeTai" />
+            <PropertyRef Name="MaGV" />
+          </Key>
+          <Property Name="MaHoiDong" Type="int" Nullable="false" />
+          <Property Name="MaDeTai" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MaGV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Diem" Type="decimal" Precision="4" Scale="2" Nullable="false" />
+          <Property Name="NhanXet" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="DeTai">
+          <Key>
+            <PropertyRef Name="MaDeTai" />
+          </Key>
+          <Property Name="MaDeTai" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="TenDeTai" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="LinhVuc" Type="nvarchar" MaxLength="100" />
+          <Property Name="MoTa" Type="nvarchar(max)" />
+          <Property Name="NamHoc" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="TrangThai" Type="varchar" MaxLength="30" />
+          <Property Name="MaGVHuongDan" Type="varchar" MaxLength="20" />
+          <Property Name="NgayDangKy" Type="datetime" />
+          <Property Name="NgayPheDuyet" Type="date" />
+          <Property Name="NgayKetThuc" Type="date" />
+        </EntityType>
+        <EntityType Name="DeTai_HoiDong">
+          <Key>
+            <PropertyRef Name="MaHoiDong" />
+            <PropertyRef Name="MaDeTai" />
+          </Key>
+          <Property Name="MaHoiDong" Type="int" Nullable="false" />
+          <Property Name="MaDeTai" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GiangVien">
+          <Key>
+            <PropertyRef Name="MaGV" />
+          </Key>
+          <Property Name="MaGV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="MaChuyenNganh" Type="varchar" MaxLength="10" />
+          <Property Name="SoDeTaiToiDa" Type="int" />
+          <Property Name="SoDeTaiDangHD" Type="int" />
+          <Property Name="MaTK" Type="int" Nullable="false" />
+          <Property Name="NgayTao" Type="datetime" />
+        </EntityType>
+        <EntityType Name="HoiDongNghiemThu">
+          <Key>
+            <PropertyRef Name="MaHoiDong" />
+          </Key>
+          <Property Name="MaHoiDong" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenHoiDong" Type="nvarchar" MaxLength="200" />
+          <Property Name="ChuTich" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="NgayNghiemThu" Type="date" Nullable="false" />
+          <Property Name="DiaDiem" Type="nvarchar" MaxLength="100" />
+          <Property Name="GhiChu" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="KetQuaNghiemThu">
+          <Key>
+            <PropertyRef Name="MaKetQua" />
+          </Key>
+          <Property Name="MaKetQua" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaDeTai" Type="varchar" MaxLength="20" />
+          <Property Name="DiemTrungBinh" Type="decimal" Precision="4" Scale="2" />
+          <Property Name="XepLoai" Type="varchar" MaxLength="20" />
+          <Property Name="NgayCapNhat" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LichSuTrangThaiDeTai">
+          <Key>
+            <PropertyRef Name="MaLichSu" />
+          </Key>
+          <Property Name="MaLichSu" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaDeTai" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="TrangThaiCu" Type="varchar" MaxLength="50" />
+          <Property Name="TrangThaiMoi" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NguoiThucHien" Type="nvarchar" MaxLength="100" />
+          <Property Name="NgayThayDoi" Type="datetime" />
+        </EntityType>
+        <EntityType Name="NhomDeTai">
+          <Key>
+            <PropertyRef Name="MaNhom" />
+          </Key>
+          <Property Name="MaNhom" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenNhom" Type="nvarchar" MaxLength="100" />
+          <Property Name="MaDeTai" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="NgayTao" Type="datetime" />
+        </EntityType>
+        <EntityType Name="SinhVien">
+          <Key>
+            <PropertyRef Name="MaSV" />
+          </Key>
+          <Property Name="MaSV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Lop" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="SoDienThoai" Type="varchar" MaxLength="15" />
+          <Property Name="MaTK" Type="int" Nullable="false" />
+          <Property Name="NgayTao" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TaiKhoan">
+          <Key>
+            <PropertyRef Name="MaTK" />
+          </Key>
+          <Property Name="MaTK" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Username" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="PasswordHash" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="VaiTro" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="TrangThai" Type="bit" />
+          <Property Name="NgayTao" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ThanhVienHoiDong">
+          <Key>
+            <PropertyRef Name="MaHoiDong" />
+            <PropertyRef Name="MaGV" />
+          </Key>
+          <Property Name="MaHoiDong" Type="int" Nullable="false" />
+          <Property Name="MaGV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="VaiTro" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ThanhVienNhom">
+          <Key>
+            <PropertyRef Name="MaNhom" />
+            <PropertyRef Name="MaSV" />
+          </Key>
+          <Property Name="MaNhom" Type="int" Nullable="false" />
+          <Property Name="MaSV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="VaiTro" Type="varchar" MaxLength="20" />
+          <Property Name="NgayThamGia" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ThongBao">
+          <Key>
+            <PropertyRef Name="MaThongBao" />
+          </Key>
+          <Property Name="MaThongBao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TieuDe" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="NoiDung" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="DoiTuongNhan" Type="varchar" MaxLength="20" />
+          <Property Name="NgayGui" Type="datetime" />
+          <Property Name="TrangThai" Type="bit" />
+        </EntityType>
+        <Association Name="FK__BaoCaoTie__MaDeT__787EE5A0">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BaoCaoTienDo" Type="Self.BaoCaoTienDo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="BaoCaoTienDo">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BaoCaoTie__MaGVN__797309D9">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="0..1" />
+          <End Role="BaoCaoTienDo" Type="Self.BaoCaoTienDo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="BaoCaoTienDo">
+              <PropertyRef Name="MaGVNhanXet" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BaoCaoTon__MaDeT__7E37BEF6">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BaoCaoTongKet" Type="Self.BaoCaoTongKet" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="BaoCaoTongKet">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGiaHo__MaDeT__0D7A0286">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1" />
+          <End Role="DanhGiaHoiDong" Type="Self.DanhGiaHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="DanhGiaHoiDong">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGiaHo__MaHoi__0C85DE4D">
+          <End Role="HoiDongNghiemThu" Type="Self.HoiDongNghiemThu" Multiplicity="1" />
+          <End Role="DanhGiaHoiDong" Type="Self.DanhGiaHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HoiDongNghiemThu">
+              <PropertyRef Name="MaHoiDong" />
+            </Principal>
+            <Dependent Role="DanhGiaHoiDong">
+              <PropertyRef Name="MaHoiDong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGiaHoi__MaGV__0E6E26BF">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="1" />
+          <End Role="DanhGiaHoiDong" Type="Self.DanhGiaHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="DanhGiaHoiDong">
+              <PropertyRef Name="MaGV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DeTai__MaGVHuong__6754599E">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="0..1" />
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="DeTai">
+              <PropertyRef Name="MaGVHuongDan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DeTai_Hoi__MaDeT__09A971A2">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DeTai_HoiDong" Type="Self.DeTai_HoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="DeTai_HoiDong">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DeTai_Hoi__MaHoi__08B54D69">
+          <End Role="HoiDongNghiemThu" Type="Self.HoiDongNghiemThu" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DeTai_HoiDong" Type="Self.DeTai_HoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HoiDongNghiemThu">
+              <PropertyRef Name="MaHoiDong" />
+            </Principal>
+            <Dependent Role="DeTai_HoiDong">
+              <PropertyRef Name="MaHoiDong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__HoiDongNg__ChuTi__01142BA1">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="1" />
+          <End Role="HoiDongNghiemThu" Type="Self.HoiDongNghiemThu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="HoiDongNghiemThu">
+              <PropertyRef Name="ChuTich" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KetQuaNgh__MaDeT__14270015">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="KetQuaNghiemThu" Type="Self.KetQuaNghiemThu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="KetQuaNghiemThu">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LichSuTra__MaDeT__17F790F9">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LichSuTrangThaiDeTai" Type="Self.LichSuTrangThaiDeTai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="LichSuTrangThaiDeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__NhomDeTai__MaDeT__6C190EBB">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="NhomDeTai" Type="Self.NhomDeTai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="NhomDeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhVien__MaHoi__04E4BC85">
+          <End Role="HoiDongNghiemThu" Type="Self.HoiDongNghiemThu" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ThanhVienHoiDong" Type="Self.ThanhVienHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HoiDongNghiemThu">
+              <PropertyRef Name="MaHoiDong" />
+            </Principal>
+            <Dependent Role="ThanhVienHoiDong">
+              <PropertyRef Name="MaHoiDong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhVien__MaNho__71D1E811">
+          <End Role="NhomDeTai" Type="Self.NhomDeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ThanhVienNhom" Type="Self.ThanhVienNhom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NhomDeTai">
+              <PropertyRef Name="MaNhom" />
+            </Principal>
+            <Dependent Role="ThanhVienNhom">
+              <PropertyRef Name="MaNhom" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhVienH__MaGV__05D8E0BE">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="1" />
+          <End Role="ThanhVienHoiDong" Type="Self.ThanhVienHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="ThanhVienHoiDong">
+              <PropertyRef Name="MaGV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhVienN__MaSV__72C60C4A">
+          <End Role="SinhVien" Type="Self.SinhVien" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ThanhVienNhom" Type="Self.ThanhVienNhom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SinhVien">
+              <PropertyRef Name="MaSV" />
+            </Principal>
+            <Dependent Role="ThanhVienNhom">
+              <PropertyRef Name="MaSV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GiangVien_ChuyenNganh">
+          <End Role="ChuyenNganh" Type="Self.ChuyenNganh" Multiplicity="0..1" />
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChuyenNganh">
+              <PropertyRef Name="MaChuyenNganh" />
+            </Principal>
+            <Dependent Role="GiangVien">
+              <PropertyRef Name="MaChuyenNganh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GiangVien_TaiKhoan">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="1" />
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTK" />
+            </Principal>
+            <Dependent Role="GiangVien">
+              <PropertyRef Name="MaTK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SinhVien_TaiKhoan">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="1" />
+          <End Role="SinhVien" Type="Self.SinhVien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTK" />
+            </Principal>
+            <Dependent Role="SinhVien">
+              <PropertyRef Name="MaTK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="QuanLyDeTaiNCKHModelStoreContainer">
+          <EntitySet Name="BaoCaoTienDo" EntityType="Self.BaoCaoTienDo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BaoCaoTongKet" EntityType="Self.BaoCaoTongKet" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChuyenNganh" EntityType="Self.ChuyenNganh" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DanhGiaHoiDong" EntityType="Self.DanhGiaHoiDong" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeTai" EntityType="Self.DeTai" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeTai_HoiDong" EntityType="Self.DeTai_HoiDong" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GiangVien" EntityType="Self.GiangVien" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HoiDongNghiemThu" EntityType="Self.HoiDongNghiemThu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KetQuaNghiemThu" EntityType="Self.KetQuaNghiemThu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LichSuTrangThaiDeTai" EntityType="Self.LichSuTrangThaiDeTai" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NhomDeTai" EntityType="Self.NhomDeTai" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SinhVien" EntityType="Self.SinhVien" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TaiKhoan" EntityType="Self.TaiKhoan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ThanhVienHoiDong" EntityType="Self.ThanhVienHoiDong" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ThanhVienNhom" EntityType="Self.ThanhVienNhom" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ThongBao" EntityType="Self.ThongBao" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__BaoCaoTie__MaDeT__787EE5A0" Association="Self.FK__BaoCaoTie__MaDeT__787EE5A0">
+            <End Role="DeTai" EntitySet="DeTai" />
+            <End Role="BaoCaoTienDo" EntitySet="BaoCaoTienDo" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BaoCaoTie__MaGVN__797309D9" Association="Self.FK__BaoCaoTie__MaGVN__797309D9">
+            <End Role="GiangVien" EntitySet="GiangVien" />
+            <End Role="BaoCaoTienDo" EntitySet="BaoCaoTienDo" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BaoCaoTon__MaDeT__7E37BEF6" Association="Self.FK__BaoCaoTon__MaDeT__7E37BEF6">
+            <End Role="DeTai" EntitySet="DeTai" />
+            <End Role="BaoCaoTongKet" EntitySet="BaoCaoTongKet" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGiaHo__MaDeT__0D7A0286" Association="Self.FK__DanhGiaHo__MaDeT__0D7A0286">
+            <End Role="DeTai" EntitySet="DeTai" />
+            <End Role="DanhGiaHoiDong" EntitySet="DanhGiaHoiDong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGiaHo__MaHoi__0C85DE4D" Association="Self.FK__DanhGiaHo__MaHoi__0C85DE4D">
+            <End Role="HoiDongNghiemThu" EntitySet="HoiDongNghiemThu" />
+            <End Role="DanhGiaHoiDong" EntitySet="DanhGiaHoiDong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGiaHoi__MaGV__0E6E26BF" Association="Self.FK__DanhGiaHoi__MaGV__0E6E26BF">
+            <End Role="GiangVien" EntitySet="GiangVien" />
+            <End Role="DanhGiaHoiDong" EntitySet="DanhGiaHoiDong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DeTai__MaGVHuong__6754599E" Association="Self.FK__DeTai__MaGVHuong__6754599E">
+            <End Role="GiangVien" EntitySet="GiangVien" />
+            <End Role="DeTai" EntitySet="DeTai" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DeTai_Hoi__MaDeT__09A971A2" Association="Self.FK__DeTai_Hoi__MaDeT__09A971A2">
+            <End Role="DeTai" EntitySet="DeTai" />
+            <End Role="DeTai_HoiDong" EntitySet="DeTai_HoiDong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DeTai_Hoi__MaHoi__08B54D69" Association="Self.FK__DeTai_Hoi__MaHoi__08B54D69">
+            <End Role="HoiDongNghiemThu" EntitySet="HoiDongNghiemThu" />
+            <End Role="DeTai_HoiDong" EntitySet="DeTai_HoiDong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__HoiDongNg__ChuTi__01142BA1" Association="Self.FK__HoiDongNg__ChuTi__01142BA1">
+            <End Role="GiangVien" EntitySet="GiangVien" />
+            <End Role="HoiDongNghiemThu" EntitySet="HoiDongNghiemThu" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KetQuaNgh__MaDeT__14270015" Association="Self.FK__KetQuaNgh__MaDeT__14270015">
+            <End Role="DeTai" EntitySet="DeTai" />
+            <End Role="KetQuaNghiemThu" EntitySet="KetQuaNghiemThu" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LichSuTra__MaDeT__17F790F9" Association="Self.FK__LichSuTra__MaDeT__17F790F9">
+            <End Role="DeTai" EntitySet="DeTai" />
+            <End Role="LichSuTrangThaiDeTai" EntitySet="LichSuTrangThaiDeTai" />
+          </AssociationSet>
+          <AssociationSet Name="FK__NhomDeTai__MaDeT__6C190EBB" Association="Self.FK__NhomDeTai__MaDeT__6C190EBB">
+            <End Role="DeTai" EntitySet="DeTai" />
+            <End Role="NhomDeTai" EntitySet="NhomDeTai" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhVien__MaHoi__04E4BC85" Association="Self.FK__ThanhVien__MaHoi__04E4BC85">
+            <End Role="HoiDongNghiemThu" EntitySet="HoiDongNghiemThu" />
+            <End Role="ThanhVienHoiDong" EntitySet="ThanhVienHoiDong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhVien__MaNho__71D1E811" Association="Self.FK__ThanhVien__MaNho__71D1E811">
+            <End Role="NhomDeTai" EntitySet="NhomDeTai" />
+            <End Role="ThanhVienNhom" EntitySet="ThanhVienNhom" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhVienH__MaGV__05D8E0BE" Association="Self.FK__ThanhVienH__MaGV__05D8E0BE">
+            <End Role="GiangVien" EntitySet="GiangVien" />
+            <End Role="ThanhVienHoiDong" EntitySet="ThanhVienHoiDong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhVienN__MaSV__72C60C4A" Association="Self.FK__ThanhVienN__MaSV__72C60C4A">
+            <End Role="SinhVien" EntitySet="SinhVien" />
+            <End Role="ThanhVienNhom" EntitySet="ThanhVienNhom" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GiangVien_ChuyenNganh" Association="Self.FK_GiangVien_ChuyenNganh">
+            <End Role="ChuyenNganh" EntitySet="ChuyenNganh" />
+            <End Role="GiangVien" EntitySet="GiangVien" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GiangVien_TaiKhoan" Association="Self.FK_GiangVien_TaiKhoan">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="GiangVien" EntitySet="GiangVien" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SinhVien_TaiKhoan" Association="Self.FK_SinhVien_TaiKhoan">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="SinhVien" EntitySet="SinhVien" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="QuanLyDeTaiNCKHModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BaoCaoTienDo">
+          <Key>
+            <PropertyRef Name="MaBaoCao" />
+          </Key>
+          <Property Name="MaBaoCao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaDeTai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="KyBaoCao" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NoiDungBaoCao" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FileDinhKem" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="NgayNop" Type="DateTime" Precision="3" />
+          <Property Name="MaGVNhanXet" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NhanXet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DiemTienDo" Type="Decimal" Precision="4" Scale="2" />
+          <Property Name="TrangThai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DeTai" Relationship="Self.FK__BaoCaoTie__MaDeT__787EE5A0" FromRole="BaoCaoTienDo" ToRole="DeTai" />
+          <NavigationProperty Name="GiangVien" Relationship="Self.FK__BaoCaoTie__MaGVN__797309D9" FromRole="BaoCaoTienDo" ToRole="GiangVien" />
+        </EntityType>
+        <EntityType Name="BaoCaoTongKet">
+          <Key>
+            <PropertyRef Name="MaBaoCaoTongKet" />
+          </Key>
+          <Property Name="MaBaoCaoTongKet" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaDeTai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenFileBaoCao" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="TenFileSanPham" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="NgayNop" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="DeTai" Relationship="Self.FK__BaoCaoTon__MaDeT__7E37BEF6" FromRole="BaoCaoTongKet" ToRole="DeTai" />
+        </EntityType>
+        <EntityType Name="ChuyenNganh">
+          <Key>
+            <PropertyRef Name="MaChuyenNganh" />
+          </Key>
+          <Property Name="MaChuyenNganh" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenChuyenNganh" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MoTa" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThai" Type="Boolean" />
+          <Property Name="NgayTao" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="GiangViens" Relationship="Self.FK_GiangVien_ChuyenNganh" FromRole="ChuyenNganh" ToRole="GiangVien" />
+        </EntityType>
+        <EntityType Name="DanhGiaHoiDong">
+          <Key>
+            <PropertyRef Name="MaHoiDong" />
+            <PropertyRef Name="MaDeTai" />
+            <PropertyRef Name="MaGV" />
+          </Key>
+          <Property Name="MaHoiDong" Type="Int32" Nullable="false" />
+          <Property Name="MaDeTai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MaGV" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Diem" Type="Decimal" Precision="4" Scale="2" Nullable="false" />
+          <Property Name="NhanXet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DeTai" Relationship="Self.FK__DanhGiaHo__MaDeT__0D7A0286" FromRole="DanhGiaHoiDong" ToRole="DeTai" />
+          <NavigationProperty Name="HoiDongNghiemThu" Relationship="Self.FK__DanhGiaHo__MaHoi__0C85DE4D" FromRole="DanhGiaHoiDong" ToRole="HoiDongNghiemThu" />
+          <NavigationProperty Name="GiangVien" Relationship="Self.FK__DanhGiaHoi__MaGV__0E6E26BF" FromRole="DanhGiaHoiDong" ToRole="GiangVien" />
+        </EntityType>
+        <EntityType Name="DeTai">
+          <Key>
+            <PropertyRef Name="MaDeTai" />
+          </Key>
+          <Property Name="MaDeTai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenDeTai" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LinhVuc" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MoTa" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="NamHoc" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TrangThai" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="MaGVHuongDan" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NgayDangKy" Type="DateTime" Precision="3" />
+          <Property Name="NgayPheDuyet" Type="DateTime" Precision="0" />
+          <Property Name="NgayKetThuc" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="BaoCaoTienDoes" Relationship="Self.FK__BaoCaoTie__MaDeT__787EE5A0" FromRole="DeTai" ToRole="BaoCaoTienDo" />
+          <NavigationProperty Name="BaoCaoTongKets" Relationship="Self.FK__BaoCaoTon__MaDeT__7E37BEF6" FromRole="DeTai" ToRole="BaoCaoTongKet" />
+          <NavigationProperty Name="DanhGiaHoiDongs" Relationship="Self.FK__DanhGiaHo__MaDeT__0D7A0286" FromRole="DeTai" ToRole="DanhGiaHoiDong" />
+          <NavigationProperty Name="GiangVien" Relationship="Self.FK__DeTai__MaGVHuong__6754599E" FromRole="DeTai" ToRole="GiangVien" />
+          <NavigationProperty Name="KetQuaNghiemThus" Relationship="Self.FK__KetQuaNgh__MaDeT__14270015" FromRole="DeTai" ToRole="KetQuaNghiemThu" />
+          <NavigationProperty Name="LichSuTrangThaiDeTais" Relationship="Self.FK__LichSuTra__MaDeT__17F790F9" FromRole="DeTai" ToRole="LichSuTrangThaiDeTai" />
+          <NavigationProperty Name="NhomDeTais" Relationship="Self.FK__NhomDeTai__MaDeT__6C190EBB" FromRole="DeTai" ToRole="NhomDeTai" />
+          <NavigationProperty Name="HoiDongNghiemThus" Relationship="Self.DeTai_HoiDong" FromRole="DeTai" ToRole="HoiDongNghiemThu" />
+        </EntityType>
+        <EntityType Name="GiangVien">
+          <Key>
+            <PropertyRef Name="MaGV" />
+          </Key>
+          <Property Name="MaGV" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MaChuyenNganh" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="SoDeTaiToiDa" Type="Int32" />
+          <Property Name="SoDeTaiDangHD" Type="Int32" />
+          <Property Name="MaTK" Type="Int32" Nullable="false" />
+          <Property Name="NgayTao" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="BaoCaoTienDoes" Relationship="Self.FK__BaoCaoTie__MaGVN__797309D9" FromRole="GiangVien" ToRole="BaoCaoTienDo" />
+          <NavigationProperty Name="ChuyenNganh" Relationship="Self.FK_GiangVien_ChuyenNganh" FromRole="GiangVien" ToRole="ChuyenNganh" />
+          <NavigationProperty Name="DanhGiaHoiDongs" Relationship="Self.FK__DanhGiaHoi__MaGV__0E6E26BF" FromRole="GiangVien" ToRole="DanhGiaHoiDong" />
+          <NavigationProperty Name="DeTais" Relationship="Self.FK__DeTai__MaGVHuong__6754599E" FromRole="GiangVien" ToRole="DeTai" />
+          <NavigationProperty Name="HoiDongNghiemThus" Relationship="Self.FK__HoiDongNg__ChuTi__01142BA1" FromRole="GiangVien" ToRole="HoiDongNghiemThu" />
+          <NavigationProperty Name="ThanhVienHoiDongs" Relationship="Self.FK__ThanhVienH__MaGV__05D8E0BE" FromRole="GiangVien" ToRole="ThanhVienHoiDong" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK_GiangVien_TaiKhoan" FromRole="GiangVien" ToRole="TaiKhoan" />
+        </EntityType>
+        <EntityType Name="HoiDongNghiemThu">
+          <Key>
+            <PropertyRef Name="MaHoiDong" />
+          </Key>
+          <Property Name="MaHoiDong" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenHoiDong" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ChuTich" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NgayNghiemThu" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DiaDiem" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="GhiChu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DanhGiaHoiDongs" Relationship="Self.FK__DanhGiaHo__MaHoi__0C85DE4D" FromRole="HoiDongNghiemThu" ToRole="DanhGiaHoiDong" />
+          <NavigationProperty Name="GiangVien" Relationship="Self.FK__HoiDongNg__ChuTi__01142BA1" FromRole="HoiDongNghiemThu" ToRole="GiangVien" />
+          <NavigationProperty Name="ThanhVienHoiDongs" Relationship="Self.FK__ThanhVien__MaHoi__04E4BC85" FromRole="HoiDongNghiemThu" ToRole="ThanhVienHoiDong" />
+          <NavigationProperty Name="DeTais" Relationship="Self.DeTai_HoiDong" FromRole="HoiDongNghiemThu" ToRole="DeTai" />
+        </EntityType>
+        <EntityType Name="KetQuaNghiemThu">
+          <Key>
+            <PropertyRef Name="MaKetQua" />
+          </Key>
+          <Property Name="MaKetQua" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaDeTai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DiemTrungBinh" Type="Decimal" Precision="4" Scale="2" />
+          <Property Name="XepLoai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NgayCapNhat" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="DeTai" Relationship="Self.FK__KetQuaNgh__MaDeT__14270015" FromRole="KetQuaNghiemThu" ToRole="DeTai" />
+        </EntityType>
+        <EntityType Name="LichSuTrangThaiDeTai">
+          <Key>
+            <PropertyRef Name="MaLichSu" />
+          </Key>
+          <Property Name="MaLichSu" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaDeTai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TrangThaiCu" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TrangThaiMoi" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NguoiThucHien" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NgayThayDoi" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="DeTai" Relationship="Self.FK__LichSuTra__MaDeT__17F790F9" FromRole="LichSuTrangThaiDeTai" ToRole="DeTai" />
+        </EntityType>
+        <EntityType Name="NhomDeTai">
+          <Key>
+            <PropertyRef Name="MaNhom" />
+          </Key>
+          <Property Name="MaNhom" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenNhom" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MaDeTai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NgayTao" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="DeTai" Relationship="Self.FK__NhomDeTai__MaDeT__6C190EBB" FromRole="NhomDeTai" ToRole="DeTai" />
+          <NavigationProperty Name="ThanhVienNhoms" Relationship="Self.FK__ThanhVien__MaNho__71D1E811" FromRole="NhomDeTai" ToRole="ThanhVienNhom" />
+        </EntityType>
+        <EntityType Name="SinhVien">
+          <Key>
+            <PropertyRef Name="MaSV" />
+          </Key>
+          <Property Name="MaSV" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Lop" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SoDienThoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="MaTK" Type="Int32" Nullable="false" />
+          <Property Name="NgayTao" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="ThanhVienNhoms" Relationship="Self.FK__ThanhVienN__MaSV__72C60C4A" FromRole="SinhVien" ToRole="ThanhVienNhom" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK_SinhVien_TaiKhoan" FromRole="SinhVien" ToRole="TaiKhoan" />
+        </EntityType>
+        <EntityType Name="TaiKhoan">
+          <Key>
+            <PropertyRef Name="MaTK" />
+          </Key>
+          <Property Name="MaTK" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PasswordHash" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="VaiTro" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TrangThai" Type="Boolean" />
+          <Property Name="NgayTao" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="GiangViens" Relationship="Self.FK_GiangVien_TaiKhoan" FromRole="TaiKhoan" ToRole="GiangVien" />
+          <NavigationProperty Name="SinhViens" Relationship="Self.FK_SinhVien_TaiKhoan" FromRole="TaiKhoan" ToRole="SinhVien" />
+        </EntityType>
+        <EntityType Name="ThanhVienHoiDong">
+          <Key>
+            <PropertyRef Name="MaHoiDong" />
+            <PropertyRef Name="MaGV" />
+          </Key>
+          <Property Name="MaHoiDong" Type="Int32" Nullable="false" />
+          <Property Name="MaGV" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="VaiTro" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="GiangVien" Relationship="Self.FK__ThanhVienH__MaGV__05D8E0BE" FromRole="ThanhVienHoiDong" ToRole="GiangVien" />
+          <NavigationProperty Name="HoiDongNghiemThu" Relationship="Self.FK__ThanhVien__MaHoi__04E4BC85" FromRole="ThanhVienHoiDong" ToRole="HoiDongNghiemThu" />
+        </EntityType>
+        <EntityType Name="ThanhVienNhom">
+          <Key>
+            <PropertyRef Name="MaNhom" />
+            <PropertyRef Name="MaSV" />
+          </Key>
+          <Property Name="MaNhom" Type="Int32" Nullable="false" />
+          <Property Name="MaSV" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="VaiTro" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NgayThamGia" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="NhomDeTai" Relationship="Self.FK__ThanhVien__MaNho__71D1E811" FromRole="ThanhVienNhom" ToRole="NhomDeTai" />
+          <NavigationProperty Name="SinhVien" Relationship="Self.FK__ThanhVienN__MaSV__72C60C4A" FromRole="ThanhVienNhom" ToRole="SinhVien" />
+        </EntityType>
+        <EntityType Name="ThongBao">
+          <Key>
+            <PropertyRef Name="MaThongBao" />
+          </Key>
+          <Property Name="MaThongBao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TieuDe" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NoiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DoiTuongNhan" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NgayGui" Type="DateTime" Precision="3" />
+          <Property Name="TrangThai" Type="Boolean" />
+        </EntityType>
+        <Association Name="FK__BaoCaoTie__MaDeT__787EE5A0">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BaoCaoTienDo" Type="Self.BaoCaoTienDo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="BaoCaoTienDo">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BaoCaoTie__MaGVN__797309D9">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="0..1" />
+          <End Role="BaoCaoTienDo" Type="Self.BaoCaoTienDo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="BaoCaoTienDo">
+              <PropertyRef Name="MaGVNhanXet" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BaoCaoTon__MaDeT__7E37BEF6">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BaoCaoTongKet" Type="Self.BaoCaoTongKet" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="BaoCaoTongKet">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GiangVien_ChuyenNganh">
+          <End Role="ChuyenNganh" Type="Self.ChuyenNganh" Multiplicity="0..1" />
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChuyenNganh">
+              <PropertyRef Name="MaChuyenNganh" />
+            </Principal>
+            <Dependent Role="GiangVien">
+              <PropertyRef Name="MaChuyenNganh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGiaHo__MaDeT__0D7A0286">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1" />
+          <End Role="DanhGiaHoiDong" Type="Self.DanhGiaHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="DanhGiaHoiDong">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGiaHo__MaHoi__0C85DE4D">
+          <End Role="HoiDongNghiemThu" Type="Self.HoiDongNghiemThu" Multiplicity="1" />
+          <End Role="DanhGiaHoiDong" Type="Self.DanhGiaHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HoiDongNghiemThu">
+              <PropertyRef Name="MaHoiDong" />
+            </Principal>
+            <Dependent Role="DanhGiaHoiDong">
+              <PropertyRef Name="MaHoiDong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGiaHoi__MaGV__0E6E26BF">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="1" />
+          <End Role="DanhGiaHoiDong" Type="Self.DanhGiaHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="DanhGiaHoiDong">
+              <PropertyRef Name="MaGV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DeTai__MaGVHuong__6754599E">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="0..1" />
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="DeTai">
+              <PropertyRef Name="MaGVHuongDan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KetQuaNgh__MaDeT__14270015">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="KetQuaNghiemThu" Type="Self.KetQuaNghiemThu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="KetQuaNghiemThu">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LichSuTra__MaDeT__17F790F9">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LichSuTrangThaiDeTai" Type="Self.LichSuTrangThaiDeTai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="LichSuTrangThaiDeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__NhomDeTai__MaDeT__6C190EBB">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="NhomDeTai" Type="Self.NhomDeTai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Principal>
+            <Dependent Role="NhomDeTai">
+              <PropertyRef Name="MaDeTai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__HoiDongNg__ChuTi__01142BA1">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="1" />
+          <End Role="HoiDongNghiemThu" Type="Self.HoiDongNghiemThu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="HoiDongNghiemThu">
+              <PropertyRef Name="ChuTich" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhVienH__MaGV__05D8E0BE">
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="1" />
+          <End Role="ThanhVienHoiDong" Type="Self.ThanhVienHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GiangVien">
+              <PropertyRef Name="MaGV" />
+            </Principal>
+            <Dependent Role="ThanhVienHoiDong">
+              <PropertyRef Name="MaGV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GiangVien_TaiKhoan">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="1" />
+          <End Role="GiangVien" Type="Self.GiangVien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTK" />
+            </Principal>
+            <Dependent Role="GiangVien">
+              <PropertyRef Name="MaTK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhVien__MaHoi__04E4BC85">
+          <End Role="HoiDongNghiemThu" Type="Self.HoiDongNghiemThu" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ThanhVienHoiDong" Type="Self.ThanhVienHoiDong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HoiDongNghiemThu">
+              <PropertyRef Name="MaHoiDong" />
+            </Principal>
+            <Dependent Role="ThanhVienHoiDong">
+              <PropertyRef Name="MaHoiDong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhVien__MaNho__71D1E811">
+          <End Role="NhomDeTai" Type="Self.NhomDeTai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ThanhVienNhom" Type="Self.ThanhVienNhom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NhomDeTai">
+              <PropertyRef Name="MaNhom" />
+            </Principal>
+            <Dependent Role="ThanhVienNhom">
+              <PropertyRef Name="MaNhom" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhVienN__MaSV__72C60C4A">
+          <End Role="SinhVien" Type="Self.SinhVien" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ThanhVienNhom" Type="Self.ThanhVienNhom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SinhVien">
+              <PropertyRef Name="MaSV" />
+            </Principal>
+            <Dependent Role="ThanhVienNhom">
+              <PropertyRef Name="MaSV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SinhVien_TaiKhoan">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="1" />
+          <End Role="SinhVien" Type="Self.SinhVien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTK" />
+            </Principal>
+            <Dependent Role="SinhVien">
+              <PropertyRef Name="MaTK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DeTai_HoiDong">
+          <End Role="DeTai" Type="Self.DeTai" Multiplicity="*" />
+          <End Role="HoiDongNghiemThu" Type="Self.HoiDongNghiemThu" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="QuanLyDeTaiNCKHEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BaoCaoTienDoes" EntityType="Self.BaoCaoTienDo" />
+          <EntitySet Name="BaoCaoTongKets" EntityType="Self.BaoCaoTongKet" />
+          <EntitySet Name="ChuyenNganhs" EntityType="Self.ChuyenNganh" />
+          <EntitySet Name="DanhGiaHoiDongs" EntityType="Self.DanhGiaHoiDong" />
+          <EntitySet Name="DeTais" EntityType="Self.DeTai" />
+          <EntitySet Name="GiangViens" EntityType="Self.GiangVien" />
+          <EntitySet Name="HoiDongNghiemThus" EntityType="Self.HoiDongNghiemThu" />
+          <EntitySet Name="KetQuaNghiemThus" EntityType="Self.KetQuaNghiemThu" />
+          <EntitySet Name="LichSuTrangThaiDeTais" EntityType="Self.LichSuTrangThaiDeTai" />
+          <EntitySet Name="NhomDeTais" EntityType="Self.NhomDeTai" />
+          <EntitySet Name="SinhViens" EntityType="Self.SinhVien" />
+          <EntitySet Name="TaiKhoans" EntityType="Self.TaiKhoan" />
+          <EntitySet Name="ThanhVienHoiDongs" EntityType="Self.ThanhVienHoiDong" />
+          <EntitySet Name="ThanhVienNhoms" EntityType="Self.ThanhVienNhom" />
+          <EntitySet Name="ThongBaos" EntityType="Self.ThongBao" />
+          <AssociationSet Name="FK__BaoCaoTie__MaDeT__787EE5A0" Association="Self.FK__BaoCaoTie__MaDeT__787EE5A0">
+            <End Role="DeTai" EntitySet="DeTais" />
+            <End Role="BaoCaoTienDo" EntitySet="BaoCaoTienDoes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BaoCaoTie__MaGVN__797309D9" Association="Self.FK__BaoCaoTie__MaGVN__797309D9">
+            <End Role="GiangVien" EntitySet="GiangViens" />
+            <End Role="BaoCaoTienDo" EntitySet="BaoCaoTienDoes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BaoCaoTon__MaDeT__7E37BEF6" Association="Self.FK__BaoCaoTon__MaDeT__7E37BEF6">
+            <End Role="DeTai" EntitySet="DeTais" />
+            <End Role="BaoCaoTongKet" EntitySet="BaoCaoTongKets" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GiangVien_ChuyenNganh" Association="Self.FK_GiangVien_ChuyenNganh">
+            <End Role="ChuyenNganh" EntitySet="ChuyenNganhs" />
+            <End Role="GiangVien" EntitySet="GiangViens" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGiaHo__MaDeT__0D7A0286" Association="Self.FK__DanhGiaHo__MaDeT__0D7A0286">
+            <End Role="DeTai" EntitySet="DeTais" />
+            <End Role="DanhGiaHoiDong" EntitySet="DanhGiaHoiDongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGiaHo__MaHoi__0C85DE4D" Association="Self.FK__DanhGiaHo__MaHoi__0C85DE4D">
+            <End Role="HoiDongNghiemThu" EntitySet="HoiDongNghiemThus" />
+            <End Role="DanhGiaHoiDong" EntitySet="DanhGiaHoiDongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGiaHoi__MaGV__0E6E26BF" Association="Self.FK__DanhGiaHoi__MaGV__0E6E26BF">
+            <End Role="GiangVien" EntitySet="GiangViens" />
+            <End Role="DanhGiaHoiDong" EntitySet="DanhGiaHoiDongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DeTai__MaGVHuong__6754599E" Association="Self.FK__DeTai__MaGVHuong__6754599E">
+            <End Role="GiangVien" EntitySet="GiangViens" />
+            <End Role="DeTai" EntitySet="DeTais" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KetQuaNgh__MaDeT__14270015" Association="Self.FK__KetQuaNgh__MaDeT__14270015">
+            <End Role="DeTai" EntitySet="DeTais" />
+            <End Role="KetQuaNghiemThu" EntitySet="KetQuaNghiemThus" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LichSuTra__MaDeT__17F790F9" Association="Self.FK__LichSuTra__MaDeT__17F790F9">
+            <End Role="DeTai" EntitySet="DeTais" />
+            <End Role="LichSuTrangThaiDeTai" EntitySet="LichSuTrangThaiDeTais" />
+          </AssociationSet>
+          <AssociationSet Name="FK__NhomDeTai__MaDeT__6C190EBB" Association="Self.FK__NhomDeTai__MaDeT__6C190EBB">
+            <End Role="DeTai" EntitySet="DeTais" />
+            <End Role="NhomDeTai" EntitySet="NhomDeTais" />
+          </AssociationSet>
+          <AssociationSet Name="FK__HoiDongNg__ChuTi__01142BA1" Association="Self.FK__HoiDongNg__ChuTi__01142BA1">
+            <End Role="GiangVien" EntitySet="GiangViens" />
+            <End Role="HoiDongNghiemThu" EntitySet="HoiDongNghiemThus" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhVienH__MaGV__05D8E0BE" Association="Self.FK__ThanhVienH__MaGV__05D8E0BE">
+            <End Role="GiangVien" EntitySet="GiangViens" />
+            <End Role="ThanhVienHoiDong" EntitySet="ThanhVienHoiDongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GiangVien_TaiKhoan" Association="Self.FK_GiangVien_TaiKhoan">
+            <End Role="TaiKhoan" EntitySet="TaiKhoans" />
+            <End Role="GiangVien" EntitySet="GiangViens" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhVien__MaHoi__04E4BC85" Association="Self.FK__ThanhVien__MaHoi__04E4BC85">
+            <End Role="HoiDongNghiemThu" EntitySet="HoiDongNghiemThus" />
+            <End Role="ThanhVienHoiDong" EntitySet="ThanhVienHoiDongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhVien__MaNho__71D1E811" Association="Self.FK__ThanhVien__MaNho__71D1E811">
+            <End Role="NhomDeTai" EntitySet="NhomDeTais" />
+            <End Role="ThanhVienNhom" EntitySet="ThanhVienNhoms" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhVienN__MaSV__72C60C4A" Association="Self.FK__ThanhVienN__MaSV__72C60C4A">
+            <End Role="SinhVien" EntitySet="SinhViens" />
+            <End Role="ThanhVienNhom" EntitySet="ThanhVienNhoms" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SinhVien_TaiKhoan" Association="Self.FK_SinhVien_TaiKhoan">
+            <End Role="TaiKhoan" EntitySet="TaiKhoans" />
+            <End Role="SinhVien" EntitySet="SinhViens" />
+          </AssociationSet>
+          <AssociationSet Name="DeTai_HoiDong" Association="Self.DeTai_HoiDong">
+            <End Role="DeTai" EntitySet="DeTais" />
+            <End Role="HoiDongNghiemThu" EntitySet="HoiDongNghiemThus" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="QuanLyDeTaiNCKHModelStoreContainer" CdmEntityContainer="QuanLyDeTaiNCKHEntities">
+          <EntitySetMapping Name="BaoCaoTienDoes">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.BaoCaoTienDo">
+              <MappingFragment StoreEntitySet="BaoCaoTienDo">
+                <ScalarProperty Name="MaBaoCao" ColumnName="MaBaoCao" />
+                <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+                <ScalarProperty Name="KyBaoCao" ColumnName="KyBaoCao" />
+                <ScalarProperty Name="NoiDungBaoCao" ColumnName="NoiDungBaoCao" />
+                <ScalarProperty Name="FileDinhKem" ColumnName="FileDinhKem" />
+                <ScalarProperty Name="NgayNop" ColumnName="NgayNop" />
+                <ScalarProperty Name="MaGVNhanXet" ColumnName="MaGVNhanXet" />
+                <ScalarProperty Name="NhanXet" ColumnName="NhanXet" />
+                <ScalarProperty Name="DiemTienDo" ColumnName="DiemTienDo" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BaoCaoTongKets">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.BaoCaoTongKet">
+              <MappingFragment StoreEntitySet="BaoCaoTongKet">
+                <ScalarProperty Name="MaBaoCaoTongKet" ColumnName="MaBaoCaoTongKet" />
+                <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+                <ScalarProperty Name="TenFileBaoCao" ColumnName="TenFileBaoCao" />
+                <ScalarProperty Name="TenFileSanPham" ColumnName="TenFileSanPham" />
+                <ScalarProperty Name="NgayNop" ColumnName="NgayNop" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChuyenNganhs">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.ChuyenNganh">
+              <MappingFragment StoreEntitySet="ChuyenNganh">
+                <ScalarProperty Name="MaChuyenNganh" ColumnName="MaChuyenNganh" />
+                <ScalarProperty Name="TenChuyenNganh" ColumnName="TenChuyenNganh" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DanhGiaHoiDongs">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.DanhGiaHoiDong">
+              <MappingFragment StoreEntitySet="DanhGiaHoiDong">
+                <ScalarProperty Name="MaHoiDong" ColumnName="MaHoiDong" />
+                <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+                <ScalarProperty Name="MaGV" ColumnName="MaGV" />
+                <ScalarProperty Name="Diem" ColumnName="Diem" />
+                <ScalarProperty Name="NhanXet" ColumnName="NhanXet" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeTais">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.DeTai">
+              <MappingFragment StoreEntitySet="DeTai">
+                <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+                <ScalarProperty Name="TenDeTai" ColumnName="TenDeTai" />
+                <ScalarProperty Name="LinhVuc" ColumnName="LinhVuc" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="NamHoc" ColumnName="NamHoc" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="MaGVHuongDan" ColumnName="MaGVHuongDan" />
+                <ScalarProperty Name="NgayDangKy" ColumnName="NgayDangKy" />
+                <ScalarProperty Name="NgayPheDuyet" ColumnName="NgayPheDuyet" />
+                <ScalarProperty Name="NgayKetThuc" ColumnName="NgayKetThuc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GiangViens">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.GiangVien">
+              <MappingFragment StoreEntitySet="GiangVien">
+                <ScalarProperty Name="MaGV" ColumnName="MaGV" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="MaChuyenNganh" ColumnName="MaChuyenNganh" />
+                <ScalarProperty Name="SoDeTaiToiDa" ColumnName="SoDeTaiToiDa" />
+                <ScalarProperty Name="SoDeTaiDangHD" ColumnName="SoDeTaiDangHD" />
+                <ScalarProperty Name="MaTK" ColumnName="MaTK" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HoiDongNghiemThus">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.HoiDongNghiemThu">
+              <MappingFragment StoreEntitySet="HoiDongNghiemThu">
+                <ScalarProperty Name="MaHoiDong" ColumnName="MaHoiDong" />
+                <ScalarProperty Name="TenHoiDong" ColumnName="TenHoiDong" />
+                <ScalarProperty Name="ChuTich" ColumnName="ChuTich" />
+                <ScalarProperty Name="NgayNghiemThu" ColumnName="NgayNghiemThu" />
+                <ScalarProperty Name="DiaDiem" ColumnName="DiaDiem" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KetQuaNghiemThus">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.KetQuaNghiemThu">
+              <MappingFragment StoreEntitySet="KetQuaNghiemThu">
+                <ScalarProperty Name="MaKetQua" ColumnName="MaKetQua" />
+                <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+                <ScalarProperty Name="DiemTrungBinh" ColumnName="DiemTrungBinh" />
+                <ScalarProperty Name="XepLoai" ColumnName="XepLoai" />
+                <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LichSuTrangThaiDeTais">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.LichSuTrangThaiDeTai">
+              <MappingFragment StoreEntitySet="LichSuTrangThaiDeTai">
+                <ScalarProperty Name="MaLichSu" ColumnName="MaLichSu" />
+                <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+                <ScalarProperty Name="TrangThaiCu" ColumnName="TrangThaiCu" />
+                <ScalarProperty Name="TrangThaiMoi" ColumnName="TrangThaiMoi" />
+                <ScalarProperty Name="NguoiThucHien" ColumnName="NguoiThucHien" />
+                <ScalarProperty Name="NgayThayDoi" ColumnName="NgayThayDoi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NhomDeTais">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.NhomDeTai">
+              <MappingFragment StoreEntitySet="NhomDeTai">
+                <ScalarProperty Name="MaNhom" ColumnName="MaNhom" />
+                <ScalarProperty Name="TenNhom" ColumnName="TenNhom" />
+                <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SinhViens">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.SinhVien">
+              <MappingFragment StoreEntitySet="SinhVien">
+                <ScalarProperty Name="MaSV" ColumnName="MaSV" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="Lop" ColumnName="Lop" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+                <ScalarProperty Name="MaTK" ColumnName="MaTK" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TaiKhoans">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.TaiKhoan">
+              <MappingFragment StoreEntitySet="TaiKhoan">
+                <ScalarProperty Name="MaTK" ColumnName="MaTK" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="VaiTro" ColumnName="VaiTro" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ThanhVienHoiDongs">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.ThanhVienHoiDong">
+              <MappingFragment StoreEntitySet="ThanhVienHoiDong">
+                <ScalarProperty Name="MaHoiDong" ColumnName="MaHoiDong" />
+                <ScalarProperty Name="MaGV" ColumnName="MaGV" />
+                <ScalarProperty Name="VaiTro" ColumnName="VaiTro" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ThanhVienNhoms">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.ThanhVienNhom">
+              <MappingFragment StoreEntitySet="ThanhVienNhom">
+                <ScalarProperty Name="MaNhom" ColumnName="MaNhom" />
+                <ScalarProperty Name="MaSV" ColumnName="MaSV" />
+                <ScalarProperty Name="VaiTro" ColumnName="VaiTro" />
+                <ScalarProperty Name="NgayThamGia" ColumnName="NgayThamGia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ThongBaos">
+            <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.ThongBao">
+              <MappingFragment StoreEntitySet="ThongBao">
+                <ScalarProperty Name="MaThongBao" ColumnName="MaThongBao" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+                <ScalarProperty Name="DoiTuongNhan" ColumnName="DoiTuongNhan" />
+                <ScalarProperty Name="NgayGui" ColumnName="NgayGui" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="DeTai_HoiDong" TypeName="QuanLyDeTaiNCKHModel.DeTai_HoiDong" StoreEntitySet="DeTai_HoiDong">
+            <EndProperty Name="DeTai">
+              <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+            </EndProperty>
+            <EndProperty Name="HoiDongNghiemThu">
+              <ScalarProperty Name="MaHoiDong" ColumnName="MaHoiDong" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - NCKH CNTT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', Arial, sans-serif;
+            background: #f0f6ff;
+            color: #334155;
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 235px;
+            min-height: 100vh;
+            background: #ffffff;
+            border-right: 1.5px solid #e0eaff;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 3px 0 15px rgba(99,143,255,0.07);
+        }
+
+        .sidebar-logo {
+            padding: 24px 20px 18px;
+            text-align: center;
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            color: white;
+        }
+
+            .sidebar-logo .logo-icon {
+                font-size: 2rem;
+                margin-bottom: 5px;
+            }
+
+            .sidebar-logo h3 {
+                font-size: 1rem;
+                font-weight: 700;
+                letter-spacing: 0.8px;
+                margin: 0;
+            }
+
+            .sidebar-logo small {
+                font-size: 0.68rem;
+                opacity: 0.85;
+                display: block;
+                margin-top: 2px;
+            }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 12px 10px;
+            overflow-y: auto;
+        }
+
+        .nav-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #a8bcd8;
+            text-transform: uppercase;
+            padding: 12px 8px 4px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #4a6080;
+            text-decoration: none;
+            padding: 8px 11px;
+            border-radius: 8px;
+            margin-bottom: 2px;
+            font-size: 0.855rem;
+            font-weight: 500;
+            transition: all 0.18s;
+        }
+
+            .sidebar a:hover {
+                background: #e8f0fe;
+                color: #2563eb;
+            }
+
+            .sidebar a .nav-icon {
+                width: 20px;
+                text-align: center;
+                font-size: 0.95rem;
+            }
+
+        .sidebar-footer {
+            padding: 12px 16px;
+            border-top: 1px solid #e8f0fe;
+            font-size: 0.7rem;
+            color: #b0c4de;
+            text-align: center;
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            padding: 30px 36px;
+            overflow-y: auto;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 8px rgba(99,143,255,0.07);
+            border: 1px solid #e8f0fe;
+        }
+
+        .topbar-title {
+            font-size: 0.82rem;
+            color: #7a9abf;
+        }
+
+            .topbar-title strong {
+                color: #2563eb;
+            }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            color: #4a6080;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #60a5fa, #2563eb);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .btn-logout {
+            background: #fff0f0;
+            color: #e05252;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+            .btn-logout:hover {
+                background: #fde8e8;
+                color: #c53030;
+            }
+
+        /* PAGE TITLE */
+        h2 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #93c5fd;
+            display: inline-block;
+        }
+
+        /* TABLE */
+        .table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(99,143,255,0.07);
+            border: 1px solid #e8f0fe !important;
+            width: 100%;
+        }
+
+            .table thead th {
+                background: linear-gradient(90deg, #2563eb, #60a5fa);
+                color: white;
+                font-weight: 600;
+                font-size: 0.83rem;
+                letter-spacing: 0.3px;
+                border: none;
+                padding: 12px 16px;
+            }
+
+            .table tbody tr:hover {
+                background: #f5f9ff;
+            }
+
+            .table tbody td {
+                padding: 10px 16px;
+                font-size: 0.86rem;
+                border-color: #edf3ff;
+                vertical-align: middle;
+                color: #4a6080;
+            }
+
+            .table tbody tr:last-child td {
+                border-bottom: none;
+            }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <h3>NCKH CNTT</h3>
+                <small>Quản lý đề tài nghiên cứu</small>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-label">Tổng quan</div>
+                <a href="@Url.Action("Index","Dashboard")"> Dashboard</a>
+
+                <div class="nav-label">Quản lý</div>
+                <a href="@Url.Action("Index","SinhVien")"> Sinh viên</a>
+                <a href="@Url.Action("Index","GiangVien")">> Giảng viên</a>
+                <a href="@Url.Action("Index","ChuyenNganh")"> Chuyên ngành</a>
+                <a href="@Url.Action("Index","DeTai")"> Đề tài</a>
+                <a href="@Url.Action("Index","NhomDeTai")"> Nhóm đề tài</a>
+
+                <div class="nav-label">Tiến độ</div>
+                <a href="@Url.Action("Index","BaoCaoTienDo")"> Báo cáo tiến độ</a>
+                <a href="@Url.Action("Index","BaoCaoTongKet")"> Báo cáo tổng kết</a>
+
+                <div class="nav-label">Nghiệm thu</div>
+                <a href="@Url.Action("Index","HoiDong")"> Hội đồng</a>
+                <a href="@Url.Action("Index","DanhGia")"> Đánh giá</a>
+                <a href="@Url.Action("Index","KetQua")"> Kết quả</a>
+
+                <div class="nav-label">Hệ thống</div>
+                <a href="@Url.Action("Index","ThongBao")"> Thông báo</a>
+            </nav>
+
+            <div class="sidebar-footer">© 2025 Khoa CNTT</div>
+        </div>
+
+        <div class="content">
+            <div class="topbar">
+                <div class="topbar-title">
+                    Xin chào, <strong>@(Session["HoTen"] ?? "Quản trị viên")</strong>
+                    @if (Session["VaiTro"] != null)
+                    {
+                        <span style="margin-left:8px; background:#e8f0fe; color:#2563eb; padding:2px 9px; border-radius:20px; font-size:0.72rem; font-weight:600;">
+                            @Session["VaiTro"]
+                        </span>
+                    }
+                </div>
+                <div class="topbar-user">
+                    <div class="avatar">@(Session["HoTen"] != null ? Session["HoTen"].ToString().Substring(0,1).ToUpper() : "A")</div>
+                    <a href="@Url.Action("Logout","Account")" class="btn-logout">Đăng xuất</a>
+                </div>
+            </div>
+
+            @RenderBody()
+        </div>
+
+    </div>
+</body>
+</html>

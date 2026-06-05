@@ -1,0 +1,66 @@
+﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.DeTai>
+@{ ViewBag.Title = "Đề tài"; }
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h2 style="margin:0; padding:0; border:none;">Danh sách đề tài</h2>
+    @{ var vt = Session["VaiTro"]?.ToString(); }
+    @if (vt == "NhanVienKhoa" || vt == "LanhDaoKhoa")
+    {
+        <a href="@Url.Action("Create","DeTai")"
+           style="background:linear-gradient(135deg,#1e3a8a,#3b82f6); color:white; padding:9px 20px; border-radius:8px; text-decoration:none; font-size:0.875rem; font-weight:600;">
+            Thêm đề tài mới
+        </a>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div style="background:#dcfce7; color:#15803d; padding:10px 16px; border-radius:8px; margin-bottom:16px; border-left:4px solid #16a34a; font-size:0.875rem;">
+        @TempData["Success"]
+    </div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã đề tài</th>
+            <th>Tên đề tài</th>
+            <th>Lĩnh vực</th>
+            <th>Năm học</th>
+            <th>Trạng thái</th>
+            <th>Ngày đăng ký</th>
+            @if (vt == "NhanVienKhoa" || vt == "LanhDaoKhoa")
+            {
+                <th style="width:100px;">Thao tác</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>@item.MaDeTai</strong></td>
+                <td>@item.TenDeTai</td>
+                <td>@(item.LinhVuc ?? "—")</td>
+                <td>@(item.NamHoc ?? "—")</td>
+                <td>
+                    @{
+                        var color = item.TrangThai == "Đã duyệt" ? "#dcfce7;color:#15803d" :
+                                    item.TrangThai == "Chờ duyệt" ? "#fef9c3;color:#a16207" : "#fee2e2;color:#dc2626";
+                    }
+                    <span style="background:@color; padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:600;">
+                        @item.TrangThai
+                    </span>
+                </td>
+                <td>@(item.NgayDangKy.HasValue ? item.NgayDangKy.Value.ToString("dd/MM/yyyy") : "—")</td>
+                @if (vt == "NhanVienKhoa" || vt == "LanhDaoKhoa")
+                {
+                    <td>
+                        <a href="@Url.Action("Edit","DeTai", new { id = item.MaDeTai })"
+                           style="color:#2563eb; font-size:0.82rem; font-weight:600; text-decoration:none;">✏️ Sửa</a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

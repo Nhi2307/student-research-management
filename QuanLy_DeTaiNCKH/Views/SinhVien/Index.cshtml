@@ -1,0 +1,25 @@
+﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.SinhVien>
+
+<h2>Danh sách sinh viên</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã SV</th>
+            <th>Họ tên</th>
+            <th>Lớp</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaSV</td>
+                <td>@item.HoTen</td>
+                <td>@item.Lop</td>
+                <td>@item.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>

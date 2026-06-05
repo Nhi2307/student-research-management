@@ -1,0 +1,31 @@
+﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.BaoCaoTongKet>
+@{ ViewBag.Title = "Báo cáo tổng kết"; }
+
+<h2>Báo cáo tổng kết</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>STT</th>
+            <th>Mã BC</th>
+            <th>Mã đề tài</th>
+            <th>File báo cáo</th>
+            <th>File sản phẩm</th>
+            <th>Ngày nộp</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ int stt = 1; }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(stt++)</td>
+                <td><strong>@item.MaBaoCaoTongKet</strong></td>
+                <td>@item.MaDeTai</td>
+                <td>@(item.TenFileBaoCao ?? "—")</td>
+                <td>@(item.TenFileSanPham ?? "—")</td>
+                <td>@(item.NgayNop.HasValue ? item.NgayNop.Value.ToString("dd/MM/yyyy") : "—")</td>
+            </tr>
+        }
+    </tbody>
+</table>

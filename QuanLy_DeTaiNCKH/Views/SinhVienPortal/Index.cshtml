@@ -1,0 +1,332 @@
+﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.ThongBao>
+@{
+    ViewBag.Title = "Thông báo khoa";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thông báo - NCKH CNTT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', Arial, sans-serif;
+            background: #f0f6ff;
+        }
+
+        .sv-header {
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            color: white;
+        }
+
+        .sv-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 32px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+            .sv-topbar .brand {
+                font-size: 1rem;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+            .nav-links a {
+                color: rgba(255,255,255,0.85);
+                text-decoration: none;
+                padding: 6px 14px;
+                border-radius: 6px;
+                font-size: 0.83rem;
+                font-weight: 500;
+                transition: background 0.15s;
+            }
+
+                .nav-links a:hover {
+                    background: rgba(255,255,255,0.15);
+                    color: white;
+                }
+
+        .btn-logout-sv {
+            background: rgba(220,38,38,0.3) !important;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .sv-hero {
+            padding: 28px 32px 22px;
+            text-align: center;
+        }
+
+            .sv-hero h1 {
+                font-size: 1.5rem;
+                font-weight: 700;
+                margin-bottom: 4px;
+            }
+
+            .sv-hero p {
+                font-size: 0.83rem;
+                opacity: 0.8;
+            }
+
+        .tab-bar {
+            display: flex;
+            gap: 4px;
+            padding: 0 32px 0;
+        }
+
+        .tab-btn {
+            padding: 9px 20px;
+            border: none;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-radius: 8px 8px 0 0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+            .tab-btn.active {
+                background: white;
+                color: #2563eb;
+            }
+
+        .main-area {
+            padding: 24px 32px;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tb-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(99,143,255,0.07);
+            border: 1px solid #e0eaff;
+            border-left: 4px solid #60a5fa;
+            transition: transform 0.15s;
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+            .tb-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(99,143,255,0.13);
+            }
+
+        .tb-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .tb-card-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 5px;
+        }
+
+        .tb-card-date {
+            font-size: 0.72rem;
+            color: #a8bcd8;
+            white-space: nowrap;
+            margin-left: 12px;
+        }
+
+        .tb-card-body {
+            font-size: 0.82rem;
+            color: #4a6080;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            color: #2563eb;
+            margin-bottom: 6px;
+        }
+
+        .dt-card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(99,143,255,0.07);
+            border: 1px solid #e0eaff;
+            border-left: 4px solid #60a5fa;
+        }
+
+        .dt-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            margin-bottom: 8px;
+        }
+
+        .dt-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.78rem;
+            color: #7a9abf;
+            margin-bottom: 8px;
+        }
+
+            .dt-meta span {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+            }
+
+        .dt-desc {
+            font-size: 0.82rem;
+            color: #4a6080;
+            line-height: 1.6;
+        }
+
+        .badge-tt {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="sv-header">
+        <div class="sv-topbar">
+            <div class="brand"> NCKH CNTT — Cổng Sinh Viên</div>
+            <div class="nav-links">
+                @if (Session["MaSV"] != null)
+                {
+                    <span style="color:rgba(255,255,255,0.7); font-size:0.8rem;"> @Session["HoTen"]</span>
+                    <a href="@Url.Action("DeTaiCuaToi","SinhVienPortal")"> Đề tài của tôi</a>
+                    <a href="@Url.Action("Logout","Account")" class="btn-logout-sv"> Đăng xuất</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login","Account")"> Đăng nhập</a>
+                }
+            </div>
+        </div>
+        <div class="sv-hero">
+            <h1> Cổng thông tin sinh viên NCKH</h1>
+            <p>Xem thông báo và danh sách đề tài triển khai từ Khoa</p>
+        </div>
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="showTab('tab-tb', this)">Thông báo</button>
+            <button class="tab-btn" onclick="showTab('tab-dt', this)"> Đề tài triển khai</button>
+        </div>
+    </div>
+
+    <div class="main-area">
+
+        @* TAB THONG BAO *@
+        <div id="tab-tb">
+            <div class="section-title">Thông báo từ Khoa (@Model.Count() thông báo)</div>
+            @if (!Model.Any())
+            {
+                <div style="text-align:center; padding:50px; color:#a8bcd8;"><div style="font-size:3rem;">📭</div><p>Chưa có thông báo.</p></div>
+            }
+            @foreach (var tb in Model)
+            {
+                <a href="@Url.Action("ChiTietThongBao","SinhVienPortal", new { id = tb.MaThongBao })" class="tb-card">
+                    @if (!string.IsNullOrEmpty(tb.DoiTuongNhan))
+                    {
+                        <span class="tag">@tb.DoiTuongNhan</span>
+                    }
+                    <div class="tb-card-top">
+                        <div class="tb-card-title">@tb.TieuDe</div>
+                        <div class="tb-card-date">@(tb.NgayGui.HasValue ? tb.NgayGui.Value.ToString("dd/MM/yyyy") : "—")</div>
+                    </div>
+                    <div class="tb-card-body">@tb.NoiDung</div>
+                </a>
+            }
+        </div>
+
+        @* TAB DE TAI *@
+        <div id="tab-dt" style="display:none;">
+            <div class="section-title"></div> Đề tài khoa triển khai — sinh viên có thể đăng ký tại văn phòng khoa</div>
+            @{
+                var deTaiList = ViewBag.DeTaiTrienKhai as List<QuanLy_DeTaiNCKH.Models.DeTai>;
+            }
+            @if (deTaiList == null || !deTaiList.Any())
+            {
+                <div style="text-align:center; padding:50px; color:#a8bcd8;"><div style="font-size:3rem;">📭</div><p>Chưa có đề tài nào được triển khai.</p></div>
+            }
+            else
+            {
+                foreach (var dt in deTaiList)
+                {
+                    <div class="dt-card">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+                            <div class="dt-card-title">@dt.TenDeTai</div>
+                            @{
+                                var bgtt = dt.TrangThai == "Đã duyệt" ? "background:#dcfce7;color:#15803d" :
+                                           dt.TrangThai == "Đang thực hiện" ? "background:#dbeafe;color:#1d4ed8" : "background:#fef9c3;color:#a16207";
+                            }
+                            <span class="badge-tt" style="@bgtt">@dt.TrangThai</span>
+                        </div>
+                        <div class="dt-meta">
+                            <span>🔖 <strong>@dt.MaDeTai</strong></span>
+                            @if (!string.IsNullOrEmpty(dt.LinhVuc))
+                            {<span> @dt.LinhVuc</span>}
+                            @if (!string.IsNullOrEmpty(dt.NamHoc))
+                            {<span> @dt.NamHoc</span>}
+                            @if (!string.IsNullOrEmpty(dt.MaGVHuongDan))
+                            {<span>HD: @dt.MaGVHuongDan</span>}
+                        </div>
+                        @if (!string.IsNullOrEmpty(dt.MoTa))
+                        {
+                            <div class="dt-desc">@dt.MoTa</div>
+                        }
+                        <div style="margin-top:12px; padding-top:10px; border-top:1px solid #e0eaff; font-size:0.78rem; color:#3b82f6; font-weight:600;">
+                            Đến văn phòng khoa để đăng ký tham gia đề tài này
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+    </div>
+
+    <script>
+        function showTab(tabId, btn) {
+            document.getElementById('tab-tb').style.display = 'none';
+            document.getElementById('tab-dt').style.display = 'none';
+            document.getElementById(tabId).style.display = 'block';
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.DanhGiaHoiDong>
+@{ ViewBag.Title = "Đánh giá"; }
+
+<h2>Đánh giá hội đồng</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>STT</th>
+            <th>Mã hội đồng</th>
+            <th>Mã đề tài</th>
+            <th>Mã GV</th>
+            <th>Điểm</th>
+            <th>Nhận xét</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ int stt = 1; }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(stt++)</td>
+                <td>@item.MaHoiDong</td>
+                <td>@item.MaDeTai</td>
+                <td>@item.MaGV</td>
+                <td><strong>@item.Diem</strong></td>
+                <td>@(item.NhanXet ?? "—")</td>
+            </tr>
+        }
+    </tbody>
+</table>

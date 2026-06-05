@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="QuanLyDeTaiNCKHModelStoreContainer" CdmEntityContainer="QuanLyDeTaiNCKHEntities">
+    <EntitySetMapping Name="BaoCaoTienDoes">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.BaoCaoTienDo">
+        <MappingFragment StoreEntitySet="BaoCaoTienDo">
+          <ScalarProperty Name="MaBaoCao" ColumnName="MaBaoCao" />
+          <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+          <ScalarProperty Name="KyBaoCao" ColumnName="KyBaoCao" />
+          <ScalarProperty Name="NoiDungBaoCao" ColumnName="NoiDungBaoCao" />
+          <ScalarProperty Name="FileDinhKem" ColumnName="FileDinhKem" />
+          <ScalarProperty Name="NgayNop" ColumnName="NgayNop" />
+          <ScalarProperty Name="MaGVNhanXet" ColumnName="MaGVNhanXet" />
+          <ScalarProperty Name="NhanXet" ColumnName="NhanXet" />
+          <ScalarProperty Name="DiemTienDo" ColumnName="DiemTienDo" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BaoCaoTongKets">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.BaoCaoTongKet">
+        <MappingFragment StoreEntitySet="BaoCaoTongKet">
+          <ScalarProperty Name="MaBaoCaoTongKet" ColumnName="MaBaoCaoTongKet" />
+          <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+          <ScalarProperty Name="TenFileBaoCao" ColumnName="TenFileBaoCao" />
+          <ScalarProperty Name="TenFileSanPham" ColumnName="TenFileSanPham" />
+          <ScalarProperty Name="NgayNop" ColumnName="NgayNop" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ChuyenNganhs">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.ChuyenNganh">
+        <MappingFragment StoreEntitySet="ChuyenNganh">
+          <ScalarProperty Name="MaChuyenNganh" ColumnName="MaChuyenNganh" />
+          <ScalarProperty Name="TenChuyenNganh" ColumnName="TenChuyenNganh" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+          <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DanhGiaHoiDongs">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.DanhGiaHoiDong">
+        <MappingFragment StoreEntitySet="DanhGiaHoiDong">
+          <ScalarProperty Name="MaHoiDong" ColumnName="MaHoiDong" />
+          <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+          <ScalarProperty Name="MaGV" ColumnName="MaGV" />
+          <ScalarProperty Name="Diem" ColumnName="Diem" />
+          <ScalarProperty Name="NhanXet" ColumnName="NhanXet" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeTais">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.DeTai">
+        <MappingFragment StoreEntitySet="DeTai">
+          <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+          <ScalarProperty Name="TenDeTai" ColumnName="TenDeTai" />
+          <ScalarProperty Name="LinhVuc" ColumnName="LinhVuc" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+          <ScalarProperty Name="NamHoc" ColumnName="NamHoc" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+          <ScalarProperty Name="MaGVHuongDan" ColumnName="MaGVHuongDan" />
+          <ScalarProperty Name="NgayDangKy" ColumnName="NgayDangKy" />
+          <ScalarProperty Name="NgayPheDuyet" ColumnName="NgayPheDuyet" />
+          <ScalarProperty Name="NgayKetThuc" ColumnName="NgayKetThuc" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GiangViens">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.GiangVien">
+        <MappingFragment StoreEntitySet="GiangVien">
+          <ScalarProperty Name="MaGV" ColumnName="MaGV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="MaChuyenNganh" ColumnName="MaChuyenNganh" />
+          <ScalarProperty Name="SoDeTaiToiDa" ColumnName="SoDeTaiToiDa" />
+          <ScalarProperty Name="SoDeTaiDangHD" ColumnName="SoDeTaiDangHD" />
+          <ScalarProperty Name="MaTK" ColumnName="MaTK" />
+          <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HoiDongNghiemThus">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.HoiDongNghiemThu">
+        <MappingFragment StoreEntitySet="HoiDongNghiemThu">
+          <ScalarProperty Name="MaHoiDong" ColumnName="MaHoiDong" />
+          <ScalarProperty Name="TenHoiDong" ColumnName="TenHoiDong" />
+          <ScalarProperty Name="ChuTich" ColumnName="ChuTich" />
+          <ScalarProperty Name="NgayNghiemThu" ColumnName="NgayNghiemThu" />
+          <ScalarProperty Name="DiaDiem" ColumnName="DiaDiem" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KetQuaNghiemThus">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.KetQuaNghiemThu">
+        <MappingFragment StoreEntitySet="KetQuaNghiemThu">
+          <ScalarProperty Name="MaKetQua" ColumnName="MaKetQua" />
+          <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+          <ScalarProperty Name="DiemTrungBinh" ColumnName="DiemTrungBinh" />
+          <ScalarProperty Name="XepLoai" ColumnName="XepLoai" />
+          <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LichSuTrangThaiDeTais">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.LichSuTrangThaiDeTai">
+        <MappingFragment StoreEntitySet="LichSuTrangThaiDeTai">
+          <ScalarProperty Name="MaLichSu" ColumnName="MaLichSu" />
+          <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+          <ScalarProperty Name="TrangThaiCu" ColumnName="TrangThaiCu" />
+          <ScalarProperty Name="TrangThaiMoi" ColumnName="TrangThaiMoi" />
+          <ScalarProperty Name="NguoiThucHien" ColumnName="NguoiThucHien" />
+          <ScalarProperty Name="NgayThayDoi" ColumnName="NgayThayDoi" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NhomDeTais">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.NhomDeTai">
+        <MappingFragment StoreEntitySet="NhomDeTai">
+          <ScalarProperty Name="MaNhom" ColumnName="MaNhom" />
+          <ScalarProperty Name="TenNhom" ColumnName="TenNhom" />
+          <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+          <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SinhViens">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.SinhVien">
+        <MappingFragment StoreEntitySet="SinhVien">
+          <ScalarProperty Name="MaSV" ColumnName="MaSV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="Lop" ColumnName="Lop" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+          <ScalarProperty Name="MaTK" ColumnName="MaTK" />
+          <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TaiKhoans">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.TaiKhoan">
+        <MappingFragment StoreEntitySet="TaiKhoan">
+          <ScalarProperty Name="MaTK" ColumnName="MaTK" />
+          <ScalarProperty Name="Username" ColumnName="Username" />
+          <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+          <ScalarProperty Name="VaiTro" ColumnName="VaiTro" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+          <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThanhVienHoiDongs">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.ThanhVienHoiDong">
+        <MappingFragment StoreEntitySet="ThanhVienHoiDong">
+          <ScalarProperty Name="MaHoiDong" ColumnName="MaHoiDong" />
+          <ScalarProperty Name="MaGV" ColumnName="MaGV" />
+          <ScalarProperty Name="VaiTro" ColumnName="VaiTro" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThanhVienNhoms">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.ThanhVienNhom">
+        <MappingFragment StoreEntitySet="ThanhVienNhom">
+          <ScalarProperty Name="MaNhom" ColumnName="MaNhom" />
+          <ScalarProperty Name="MaSV" ColumnName="MaSV" />
+          <ScalarProperty Name="VaiTro" ColumnName="VaiTro" />
+          <ScalarProperty Name="NgayThamGia" ColumnName="NgayThamGia" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThongBaos">
+      <EntityTypeMapping TypeName="QuanLyDeTaiNCKHModel.ThongBao">
+        <MappingFragment StoreEntitySet="ThongBao">
+          <ScalarProperty Name="MaThongBao" ColumnName="MaThongBao" />
+          <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+          <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+          <ScalarProperty Name="DoiTuongNhan" ColumnName="DoiTuongNhan" />
+          <ScalarProperty Name="NgayGui" ColumnName="NgayGui" />
+          <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="DeTai_HoiDong" TypeName="QuanLyDeTaiNCKHModel.DeTai_HoiDong" StoreEntitySet="DeTai_HoiDong">
+      <EndProperty Name="DeTai">
+        <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
+      </EndProperty>
+      <EndProperty Name="HoiDongNghiemThu">
+        <ScalarProperty Name="MaHoiDong" ColumnName="MaHoiDong" />
+      </EndProperty>
+    </AssociationSetMapping>
+  </EntityContainerMapping>
+</Mapping>

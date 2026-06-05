@@ -1,0 +1,188 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2 style="font-size:1.6rem; font-weight:700; color:#2563eb; margin-bottom:24px; padding-bottom:12px; border-bottom:3px solid #93c5fd; display:inline-block;">
+    HỆ THỐNG QUẢN LÝ ĐỀ TÀI NCKH
+</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <a href="@Url.Action("Index","SinhVien")" class="text-decoration-none">
+            <div class="card-stat" style="background: linear-gradient(135deg,#2563eb,#60a5fa);">
+                <div class="stat-info">
+                    <div class="stat-label">Sinh viên</div>
+                    <div class="stat-number">@ViewBag.SoSinhVien</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="@Url.Action("Index","GiangVien")" class="text-decoration-none">
+            <div class="card-stat" style="background: linear-gradient(135deg,#3b82f6,#93c5fd);">
+                <div class="stat-info">
+                    <div class="stat-label">Giảng viên</div>
+                    <div class="stat-number">@ViewBag.SoGiangVien</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="@Url.Action("Index","DeTai")" class="text-decoration-none">
+            <div class="card-stat" style="background: linear-gradient(135deg,#1d4ed8,#3b82f6);">
+                <div class="stat-info">
+                    <div class="stat-label">Đề tài</div>
+                    <div class="stat-number">@ViewBag.SoDeTai</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="@Url.Action("Index","ThongBao")" class="text-decoration-none">
+            <div class="card-stat" style="background: linear-gradient(135deg,#60a5fa,#bfdbfe);">
+                <div class="stat-info">
+                    <div class="stat-label">Thông báo</div>
+                    <div class="stat-number">@ViewBag.SoThongBao</div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="info-card">
+            <div class="info-card-header">Truy cập nhanh</div>
+            <div class="info-card-body">
+                <a href="@Url.Action("Index","NhomDeTai")" class="quick-link">Nhóm đề tài</a>
+                <a href="@Url.Action("Index","BaoCaoTienDo")" class="quick-link">Báo cáo tiến độ</a>
+                <a href="@Url.Action("Index","BaoCaoTongKet")" class="quick-link">Báo cáo tổng kết</a>
+                <a href="@Url.Action("Index","HoiDong")" class="quick-link">Hội đồng nghiệm thu</a>
+                <a href="@Url.Action("Index","KetQua")" class="quick-link">Kết quả</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="info-card">
+            <div class="info-card-header">Thông báo mới nhất</div>
+            <div class="info-card-body">
+                @{
+                    var danhSachTB = ViewBag.ThongBaoMoi as List<QuanLy_DeTaiNCKH.Models.ThongBao>;
+                }
+                @if (danhSachTB != null && danhSachTB.Count > 0)
+                {
+                    foreach (var tb in danhSachTB)
+                    {
+                        <div class="tb-item">
+                            <span class="tb-title">@tb.TieuDe</span>
+                            <span class="tb-date">
+                                @(tb.NgayGui.HasValue ? tb.NgayGui.Value.ToString("dd/MM/yyyy") : "")
+                            </span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p style="color:#a8bcd8; font-size:0.83rem; text-align:center; padding:20px 0;">
+                        Chưa có thông báo nào.
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-stat {
+        border-radius: 14px;
+        padding: 20px 22px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: white;
+        box-shadow: 0 4px 16px rgba(99,143,255,0.18);
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+    }
+
+        .card-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(99,143,255,0.28);
+        }
+
+    .stat-label {
+        font-size: 0.82rem;
+        opacity: 0.9;
+        font-weight: 500;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+        margin-top: 4px;
+    }
+
+    .info-card {
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 2px 16px rgba(99,143,255,0.07);
+        border: 1px solid #e0eaff;
+        overflow: hidden;
+    }
+
+    .info-card-header {
+        background: linear-gradient(90deg, #2563eb, #60a5fa);
+        color: white;
+        padding: 13px 18px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .info-card-body {
+        padding: 14px 18px;
+    }
+
+    .quick-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: background 0.15s;
+    }
+
+        .quick-link:hover {
+            background: #e8f0fe;
+            color: #1d4ed8;
+        }
+
+    .tb-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #edf3ff;
+    }
+
+        .tb-item:last-child {
+            border-bottom: none;
+        }
+
+    .tb-title {
+        font-size: 0.85rem;
+        color: #2563eb;
+        font-weight: 500;
+    }
+
+    .tb-date {
+        font-size: 0.75rem;
+        color: #a8bcd8;
+        white-space: nowrap;
+        margin-left: 10px;
+    }
+</style>

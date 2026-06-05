@@ -1,0 +1,18 @@
+﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.ThongBao>
+@{
+    ViewBag.Title = "Thông báo";
+    Layout = "~/Views/GiangVienPortal/_LayoutGV.cshtml";
+}
+<h2>Thông báo từ Khoa</h2>
+@foreach (var tb in Model)
+{
+    <div style="background:white; border-radius:12px; padding:18px 22px; margin-bottom:12px; box-shadow:0 2px 10px rgba(99,143,255,0.07); border-left:4px solid #60a5fa; border:1px solid #e0eaff; border-left:4px solid #60a5fa;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <strong style="color:#2563eb; font-size:0.95rem;">@tb.TieuDe</strong>
+            <span style="font-size:0.75rem; color:#a8bcd8; white-space:nowrap; margin-left:12px;">
+                @(tb.NgayGui.HasValue ? tb.NgayGui.Value.ToString("dd/MM/yyyy") : "—")
+            </span>
+        </div>
+        <p style="margin-top:8px; font-size:0.85rem; color:#4a6080; line-height:1.6;">@tb.NoiDung</p>
+    </div>
+}

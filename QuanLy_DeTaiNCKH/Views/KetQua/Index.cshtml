@@ -1,0 +1,31 @@
+﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.KetQuaNghiemThu>
+@{ ViewBag.Title = "Kết quả"; }
+
+<h2>Kết quả nghiệm thu</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>STT</th>
+            <th>Mã kết quả</th>
+            <th>Mã đề tài</th>
+            <th>Điểm trung bình</th>
+            <th>Xếp loại</th>
+            <th>Ngày cập nhật</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ int stt = 1; }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(stt++)</td>
+                <td><strong>@item.MaKetQua</strong></td>
+                <td>@item.MaDeTai</td>
+                <td><strong>@(item.DiemTrungBinh?.ToString("0.0") ?? "—")</strong></td>
+                <td>@(item.XepLoai ?? "—")</td>
+                <td>@(item.NgayCapNhat.HasValue ? item.NgayCapNhat.Value.ToString("dd/MM/yyyy") : "—")</td>
+            </tr>
+        }
+    </tbody>
+</table>

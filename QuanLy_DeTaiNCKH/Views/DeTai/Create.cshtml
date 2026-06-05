@@ -1,0 +1,68 @@
+﻿@model QuanLy_DeTaiNCKH.Models.DeTai
+@{ ViewBag.Title = "Thêm đề tài mới"; }
+
+<div style="max-width:680px;">
+    <h2>Thêm đề tài mới</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div style="background:#fee2e2; color:#dc2626; padding:10px 16px; border-radius:8px; margin-bottom:16px; border-left:4px solid #dc2626; font-size:0.875rem;">
+            @ViewBag.Error
+        </div>
+    }
+
+    @using (Html.BeginForm("Create", "DeTai", FormMethod.Post))
+    {
+        <div style="background:white; border-radius:14px; padding:28px; box-shadow:0 2px 12px rgba(59,130,246,0.09);">
+
+            <div class="mb-3">
+                <label class="form-label">Mã đề tài <span style="color:red">*</span></label>
+                @Html.TextBoxFor(m => m.MaDeTai, new { @class = "form-control", placeholder = "VD: DT2025001" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tên đề tài <span style="color:red">*</span></label>
+                @Html.TextBoxFor(m => m.TenDeTai, new { @class = "form-control", placeholder = "Nhập tên đề tài..." })
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Lĩnh vực nghiên cứu</label>
+                    @Html.TextBoxFor(m => m.LinhVuc, new { @class = "form-control", placeholder = "VD: Trí tuệ nhân tạo" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Năm học thực hiện</label>
+                    @Html.TextBoxFor(m => m.NamHoc, new { @class = "form-control", placeholder = "VD: 2025-2026" })
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mô tả đề tài</label>
+                @Html.TextAreaFor(m => m.MoTa, 4, 0, new { @class = "form-control", placeholder = "Mô tả ngắn về đề tài..." })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Trạng thái</label>
+                @Html.DropDownListFor(m => m.TrangThai,
+                    new SelectList(new[] { "Chờ duyệt", "Đã duyệt", "Đang thực hiện", "Hoàn thành", "Từ chối" }),
+                    new { @class = "form-select" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mã GV hướng dẫn</label>
+                @Html.TextBoxFor(m => m.MaGVHuongDan, new { @class = "form-control", placeholder = "VD: GV001 (để trống nếu chưa phân công)" })
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button type="submit"
+                        style="background:linear-gradient(135deg,#1e3a8a,#3b82f6); color:white; border:none; border-radius:8px; padding:10px 24px; font-weight:600; cursor:pointer;">
+                     Lưu đề tài
+                </button>
+                <a href="@Url.Action("Index","DeTai")"
+                   style="background:#f1f5f9; color:#334155; border-radius:8px; padding:10px 20px; text-decoration:none; font-weight:500; font-size:0.875rem; display:inline-flex; align-items:center;">
+                     Quay lại
+                </a>
+            </div>
+        </div>
+    }
+</div>

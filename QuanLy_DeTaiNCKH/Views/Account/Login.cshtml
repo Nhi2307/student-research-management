@@ -1,0 +1,223 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập - NCKH CNTT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #60a5fa 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-wrapper {
+            display: flex;
+            width: 860px;
+            max-width: 96vw;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(180deg, #1e3a8a, #1d4ed8);
+            color: white;
+            padding: 50px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+            .login-left .logo {
+                font-size: 3.5rem;
+                margin-bottom: 16px;
+            }
+
+            .login-left h2 {
+                font-size: 1.4rem;
+                font-weight: 700;
+                margin-bottom: 10px;
+            }
+
+            .login-left p {
+                font-size: 0.85rem;
+                opacity: 0.75;
+                line-height: 1.7;
+            }
+
+        .role-list {
+            margin-top: 28px;
+            text-align: left;
+            width: 100%;
+        }
+
+            .role-list .role-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 9px 14px;
+                border-radius: 8px;
+                background: rgba(255,255,255,0.1);
+                margin-bottom: 8px;
+                font-size: 0.83rem;
+            }
+
+        .login-right {
+            width: 380px;
+            background: white;
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+            .login-right h3 {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #1e3a8a;
+                margin-bottom: 6px;
+            }
+
+            .login-right .sub {
+                font-size: 0.82rem;
+                color: #64748b;
+                margin-bottom: 28px;
+            }
+
+        .form-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            border: 1.5px solid #dbeafe;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.875rem;
+            transition: border 0.2s;
+        }
+
+            .form-control:focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+            }
+
+        .btn-login {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 18px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+            .btn-login:hover {
+                opacity: 0.9;
+            }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #dc2626;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            margin-bottom: 16px;
+            border-left: 4px solid #dc2626;
+        }
+
+        .divider {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.78rem;
+            margin: 20px 0 12px;
+        }
+
+        .btn-sv-portal {
+            display: block;
+            text-align: center;
+            color: #2563eb;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1.5px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 9px;
+            transition: background 0.15s;
+        }
+
+            .btn-sv-portal:hover {
+                background: #eff6ff;
+                color: #1d4ed8;
+            }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+
+        <div class="login-left">
+            <h2>NCKH CNTT</h2>
+            <p>Hệ thống quản lý đề tài<br />nghiên cứu khoa học sinh viên</p>
+
+            <div class="role-list">
+                <div class="role-item">Sinh viên</div>
+                <div class="role-item">Giảng viên hướng dẫn</div>
+                <div class="role-item">Nhân viên khoa</div>
+                <div class="role-item">Lãnh đạo khoa</div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <h3>Đăng nhập</h3>
+            <p class="sub">Vui lòng nhập thông tin tài khoản của bạn</p>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert-error">@ViewBag.Error</div>
+            }
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                <div class="mb-3">
+                    <label class="form-label">Tên đăng nhập</label>
+                    <input type="text" name="username" class="form-control" placeholder="Nhập username..." autocomplete="off" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mật khẩu</label>
+                    <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..." />
+                </div>
+                <button type="submit" class="btn-login">Đăng nhập</button>
+            }
+
+            <div class="divider">— hoặc —</div>
+            <a href="@Url.Action("Index","SinhVienPortal")" class="btn-sv-portal">Vào trang sinh viên (xem thông báo)</a>
+        </div>
+
+    </div>
+</body>
+</html>
