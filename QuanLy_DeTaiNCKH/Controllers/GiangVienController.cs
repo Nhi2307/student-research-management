@@ -11,7 +11,9 @@ namespace QuanLyDeTaiNCKH.Controllers
 
         public ActionResult Index()
         {
-            return View(db.GiangViens.ToList());
+            return View(db.GiangViens
+                .OrderByDescending(g => g.NgayTao)
+                .ToList());
         }
     }
 }

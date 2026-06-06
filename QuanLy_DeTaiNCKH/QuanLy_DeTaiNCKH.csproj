@@ -143,6 +143,7 @@
     <Compile Include="Controllers\NhomDeTaiController.cs" />
     <Compile Include="Controllers\SinhVienController.cs" />
     <Compile Include="Controllers\SinhVienPortalController.cs" />
+    <Compile Include="Controllers\ThongTinCaNhanController.cs" />
     <Compile Include="Controllers\ThongBaoController.cs" />
     <Compile Include="Data\ApplicationDbContext.cs" />
     <Compile Include="Global.asax.cs">
@@ -288,6 +289,9 @@
     <Content Include="Views\DanhGia\Index.cshtml" />
     <Content Include="Views\KetQua\Index.cshtml" />
     <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\DoiMatKhau.cshtml" />
+    <Content Include="Views\Account\TaoTaiKhoanSinhVien.cshtml" />
+    <Content Include="Views\Account\TaoTaiKhoanGiangVien.cshtml" />
     <Content Include="Views\SinhVienPortal\Index.cshtml" />
     <Content Include="Views\SinhVienPortal\ChiTietThongBao.cshtml" />
     <Content Include="Views\SinhVienPortal\DeTaiCuaToi.cshtml" />
@@ -300,6 +304,12 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Content Include="Views\ThongTinCaNhan\_LayoutGiangVien.cshtml" />
+    <Content Include="Views\ThongTinCaNhan\_LayoutSinhVien.cshtml" />
+    <Content Include="Views\ThongTinCaNhan\EditGiangVien.cshtml" />
+    <Content Include="Views\ThongTinCaNhan\EditSinhVien.cshtml" />
+    <Content Include="Views\ThongTinCaNhan\GiangVien.cshtml" />
+    <Content Include="Views\ThongTinCaNhan\SinhVien.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />

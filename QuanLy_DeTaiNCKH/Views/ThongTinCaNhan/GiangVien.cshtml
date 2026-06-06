@@ -1,0 +1,57 @@
+@model QuanLy_DeTaiNCKH.Models.GiangVien
+@{
+    ViewBag.Title = "Thông tin cá nhân giảng viên";
+    Layout = "~/Views/ThongTinCaNhan/_LayoutGiangVien.cshtml";
+    var tenChuyenNganh = ViewBag.TenChuyenNganh as string;
+}
+
+<div style="max-width:860px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap;">
+        <div>
+            <h2 style="margin-bottom:6px;">Thông tin cá nhân</h2>
+            <div style="color:#64748b; font-size:0.9rem;">Xem hồ sơ và cập nhật họ tên</div>
+        </div>
+        <a href="@Url.Action("EditGiangVien", "ThongTinCaNhan")" class="btn btn-primary" style="border-radius:10px; padding:10px 16px;">Chỉnh sửa thông tin</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div style="background:white; border:1px solid #bfdbfe; border-radius:14px; box-shadow:0 2px 12px rgba(59,130,246,0.08); overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#1e3a8a,#2563eb); color:white; padding:18px 22px;">
+            <div style="font-size:0.85rem; opacity:0.85;">Hồ sơ giảng viên</div>
+            <div style="font-size:1.15rem; font-weight:700;">@Model.HoTen</div>
+        </div>
+
+        <div style="padding:22px;">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Mã giảng viên</label>
+                    <input class="form-control" value="@Model.MaGV" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Họ tên</label>
+                    <input class="form-control" value="@Model.HoTen" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Mã chuyên ngành</label>
+                    <input class="form-control" value="@Model.MaChuyenNganh" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Tên chuyên ngành</label>
+                    <input class="form-control" value="@(string.IsNullOrWhiteSpace(tenChuyenNganh) ? "Chưa gán chuyên ngành" : tenChuyenNganh)" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Số đề tài tối đa</label>
+                    <input class="form-control" value="@(Model.SoDeTaiToiDa.HasValue ? Model.SoDeTaiToiDa.Value.ToString() : "5")" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Số đề tài đang hướng dẫn</label>
+                    <input class="form-control" value="@(Model.SoDeTaiDangHD.HasValue ? Model.SoDeTaiDangHD.Value.ToString() : "0")" readonly />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

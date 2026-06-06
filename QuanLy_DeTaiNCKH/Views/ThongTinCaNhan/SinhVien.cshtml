@@ -1,0 +1,52 @@
+@model QuanLy_DeTaiNCKH.Models.SinhVien
+@{
+    ViewBag.Title = "Thông tin cá nhân sinh viên";
+    Layout = "~/Views/ThongTinCaNhan/_LayoutSinhVien.cshtml";
+}
+
+<div style="max-width:860px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap;">
+        <div>
+            <h2 style="margin-bottom:6px;">Thông tin cá nhân</h2>
+            <div style="color:#64748b; font-size:0.9rem;">Xem thông tin và chỉnh sửa hồ sơ của bạn</div>
+        </div>
+        <a href="@Url.Action("EditSinhVien", "ThongTinCaNhan")" class="btn btn-primary" style="border-radius:10px; padding:10px 16px;">Chỉnh sửa thông tin</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div style="background:white; border:1px solid #e0eaff; border-radius:14px; box-shadow:0 2px 12px rgba(99,143,255,0.08); overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#2563eb,#60a5fa); color:white; padding:18px 22px;">
+            <div style="font-size:0.85rem; opacity:0.85;">Hồ sơ sinh viên</div>
+            <div style="font-size:1.15rem; font-weight:700;">@Model.HoTen</div>
+        </div>
+
+        <div style="padding:22px;">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Mã số sinh viên</label>
+                    <input class="form-control" value="@Model.MaSV" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Họ tên</label>
+                    <input class="form-control" value="@Model.HoTen" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Lớp</label>
+                    <input class="form-control" value="@Model.Lop" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" value="@Model.Email" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Số điện thoại</label>
+                    <input class="form-control" value="@(string.IsNullOrWhiteSpace(Model.SoDienThoai) ? "Chưa cập nhật" : Model.SoDienThoai)" readonly />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

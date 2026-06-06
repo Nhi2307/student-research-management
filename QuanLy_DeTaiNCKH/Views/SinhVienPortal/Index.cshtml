@@ -228,7 +228,7 @@
             <div class="nav-links">
                 @if (Session["MaSV"] != null)
                 {
-                    <span style="color:rgba(255,255,255,0.7); font-size:0.8rem;"> @Session["HoTen"]</span>
+                    <a href="@Url.Action("SinhVien","ThongTinCaNhan")"> Thông tin cá nhân</a>
                     <a href="@Url.Action("DeTaiCuaToi","SinhVienPortal")"> Đề tài của tôi</a>
                     <a href="@Url.Action("Logout","Account")" class="btn-logout-sv"> Đăng xuất</a>
                 }

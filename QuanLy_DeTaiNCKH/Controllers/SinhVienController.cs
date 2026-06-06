@@ -11,8 +11,9 @@ namespace QuanLyDeTaiNCKH.Controllers
 
         public ActionResult Index()
         {
-            var ds = db.SinhViens.ToList();
-
+            var ds = db.SinhViens
+                .OrderByDescending(s => s.NgayTao)
+                .ToList();
             return View(ds);
         }
     }
