@@ -1,0 +1,41 @@
+@model QuanLy_DeTaiNCKH.Models.DanhGiaHoiDong
+@using System.Collections.Generic
+@{ ViewBag.Title = "Sửa đánh giá hội đồng"; }
+
+<h2>Sửa đánh giá hội đồng</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.MaHoiDong)
+    @Html.HiddenFor(m => m.MaDeTai)
+    @Html.HiddenFor(m => m.MaGV)
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+    <div class="card p-4">
+        <div class="mb-3">
+            <label>Hội đồng</label>
+            <input class="form-control" value="@Model.MaHoiDong - @(Model.HoiDongNghiemThu != null ? Model.HoiDongNghiemThu.TenHoiDong : "")" readonly />
+        </div>
+        <div class="mb-3">
+            <label>Đề tài</label>
+            <input class="form-control" value="@Model.MaDeTai - @(Model.DeTai != null ? Model.DeTai.TenDeTai : "")" readonly />
+        </div>
+        <div class="mb-3">
+            <label>Giảng viên chấm</label>
+            <input class="form-control" value="@Model.MaGV - @(Model.GiangVien != null ? Model.GiangVien.HoTen : "")" readonly />
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Diem, "Điểm")
+            @Html.TextBoxFor(m => m.Diem, new { @class = "form-control", type = "number", min = "0", max = "10", step = "0.01" })
+            @Html.ValidationMessageFor(m => m.Diem, "", new { @class = "text-danger" })
+        </div>
+        <div class="mb-3">
+            @Html.LabelFor(m => m.NhanXet, "Nhận xét")
+            @Html.DropDownListFor(m => m.NhanXet, (IEnumerable<SelectListItem>)ViewBag.NhanXets, "-- Chọn nhận xét --", new { @class = "form-select" })
+            @Html.ValidationMessageFor(m => m.NhanXet, "", new { @class = "text-danger" })
+        </div>
+        <button class="btn btn-primary" type="submit">Cập nhật</button>
+        <a class="btn btn-secondary" href="@Url.Action("Index")">Hủy</a>
+    </div>
+}

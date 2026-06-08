@@ -1,0 +1,43 @@
+@model QuanLy_DeTaiNCKH.Models.BaoCaoTongKet
+@{ 
+    ViewBag.Title = "Thêm báo cáo tổng kết"; 
+    var deTais = ViewBag.DeTais as IEnumerable<QuanLy_DeTaiNCKH.Models.DeTai>; 
+}
+<h2>Thêm báo cáo tổng kết</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@using (Html.BeginForm("Create", "BaoCaoTongKet", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="card p-4" style="max-width:600px;">
+        <div class="mb-3">
+            <label class="form-label">Đề tài <span style="color:red">*</span></label>
+            <select name="MaDeTai" class="form-select" required>
+                <option value="">-- Chọn đề tài --</option>
+                @if (deTais != null)
+                {
+                    foreach (var d in deTais)
+                    {
+                        <option value="@d.MaDeTai">@d.MaDeTai - @d.TenDeTai</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Tên file báo cáo</label>
+            <input name="TenFileBaoCao" class="form-control" placeholder="VD: baocao_tonghop.pdf" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Tên file sản phẩm</label>
+            <input name="TenFileSanPham" class="form-control" placeholder="VD: sanpham_v1.zip" />
+        </div>
+        <div style="display:flex; gap:10px;">
+            <button class="btn btn-primary" type="submit">Lưu</button>
+            <a class="btn btn-secondary" href="@Url.Action("Index","BaoCaoTongKet")">Quay lại</a>
+        </div>
+    </div>
+}

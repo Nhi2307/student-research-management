@@ -1,0 +1,14 @@
+@model QuanLy_DeTaiNCKH.Models.BaoCaoTienDo
+@{ ViewBag.Title = "Thêm báo cáo tiến độ"; var deTais = ViewBag.DeTais as IEnumerable<QuanLy_DeTaiNCKH.Models.DeTai>; var gv = ViewBag.GiangViens as IEnumerable<QuanLy_DeTaiNCKH.Models.GiangVien>; }
+<h2>Thêm báo cáo tiến độ</h2>
+@if(ViewBag.Error!=null){<div class="alert alert-danger">@ViewBag.Error</div>}
+@using(Html.BeginForm()){ @Html.AntiForgeryToken()<div class="card p-4">
+<div class="mb-3"><label>Đề tài</label><select name="MaDeTai" class="form-select">@foreach(var d in deTais ?? Enumerable.Empty<QuanLy_DeTaiNCKH.Models.DeTai>()){<option value="@d.MaDeTai">@d.TenDeTai</option>}</select></div>
+<div class="mb-3"><label>Kỳ báo cáo</label><input name="KyBaoCao" class="form-control" /></div>
+<div class="mb-3"><label>Nội dung</label><textarea name="NoiDungBaoCao" class="form-control" rows="4"></textarea></div>
+<div class="mb-3"><label>File đính kèm</label><input name="FileDinhKem" class="form-control" /></div>
+<div class="mb-3"><label>GV nhận xét</label><select name="MaGVNhanXet" class="form-select"><option value="">-- chọn --</option>@foreach(var g in gv ?? Enumerable.Empty<QuanLy_DeTaiNCKH.Models.GiangVien>()){<option value="@g.MaGV">@g.HoTen</option>}</select></div>
+<div class="mb-3"><label>Nhận xét</label><textarea name="NhanXet" class="form-control" rows="3"></textarea></div>
+<div class="mb-3"><label>Điểm tiến độ</label><input name="DiemTienDo" class="form-control" /></div>
+<div class="mb-3"><label>Trạng thái</label><input name="TrangThai" class="form-control" value="DaNop" /></div>
+<button class="btn btn-primary" type="submit">Lưu</button></div>}

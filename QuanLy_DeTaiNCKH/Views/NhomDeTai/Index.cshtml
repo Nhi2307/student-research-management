@@ -1,7 +1,25 @@
-﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.NhomDeTai>
+@model IEnumerable<QuanLy_DeTaiNCKH.Models.NhomDeTai>
 @{ ViewBag.Title = "Nhóm đề tài"; }
 
 <h2>Danh sách nhóm đề tài</h2>
+<div class="mb-3">
+    <a class="btn btn-primary" href="@Url.Action("Create","NhomDeTai")">+ Thêm</a>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
 
 <table class="table table-bordered">
     <thead>
@@ -11,6 +29,7 @@
             <th>Tên nhóm</th>
             <th>Mã đề tài</th>
             <th>Ngày tạo</th>
+            <th style="width:130px; text-align:center;">Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -23,6 +42,16 @@
                 <td>@item.TenNhom</td>
                 <td>@item.MaDeTai</td>
                 <td>@(item.NgayTao.HasValue ? item.NgayTao.Value.ToString("dd/MM/yyyy") : "—")</td>
+                <td style="text-align:center; white-space:nowrap;">
+                    <a href="@Url.Action("Edit","NhomDeTai", new { id = item.MaNhom })"
+                       style="display:inline-block; background:#f59e0b; color:#fff; font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:20px; text-decoration:none; margin-right:4px;">
+                        ✏️ Sửa
+                    </a>
+                    <a href="@Url.Action("Delete","NhomDeTai", new { id = item.MaNhom })"
+                       style="display:inline-block; background:#ef4444; color:#fff; font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:20px; text-decoration:none;">
+                        🗑 Xóa
+                    </a>
+                </td>
             </tr>
         }
     </tbody>

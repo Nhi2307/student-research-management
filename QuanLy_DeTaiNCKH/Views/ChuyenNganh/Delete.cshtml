@@ -1,0 +1,10 @@
+@model QuanLy_DeTaiNCKH.Models.ChuyenNganh
+@{ ViewBag.Title = "Xóa chuyên ngành"; }
+<h2>Xóa chuyên ngành</h2>
+<div class="alert alert-warning">Bạn có chắc chắn muốn xóa <strong>@Model.TenChuyenNganh</strong>?</div>
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.MaChuyenNganh)
+    <button class="btn btn-danger" type="submit">Xóa</button>
+    <a class="btn btn-light" href="@Url.Action("Index")">Hủy</a>
+}

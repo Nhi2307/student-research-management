@@ -1,7 +1,26 @@
-﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.BaoCaoTongKet>
+@model IEnumerable<QuanLy_DeTaiNCKH.Models.BaoCaoTongKet>
 @{ ViewBag.Title = "Báo cáo tổng kết"; }
 
 <h2>Báo cáo tổng kết</h2>
+<div class="mb-3">
+    <a class="btn btn-primary" href="@Url.Action("Create","BaoCaoTongKet")">Thêm</a>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
 
 <table class="table table-bordered">
     <thead>
@@ -12,6 +31,7 @@
             <th>File báo cáo</th>
             <th>File sản phẩm</th>
             <th>Ngày nộp</th>
+            <th style="width:130px; text-align:center;">Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -25,6 +45,12 @@
                 <td>@(item.TenFileBaoCao ?? "—")</td>
                 <td>@(item.TenFileSanPham ?? "—")</td>
                 <td>@(item.NgayNop.HasValue ? item.NgayNop.Value.ToString("dd/MM/yyyy") : "—")</td>
+                <td style="text-align:center; white-space:nowrap;">
+                    <a href="@Url.Action("Edit","BaoCaoTongKet", new { id = item.MaBaoCaoTongKet })"
+                       style="display:inline-block; background:#f59e0b; color:#fff; font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:20px; text-decoration:none; margin-right:4px;">✏️ Sửa</a>
+                    <a href="@Url.Action("Delete","BaoCaoTongKet", new { id = item.MaBaoCaoTongKet })"
+                       style="display:inline-block; background:#ef4444; color:#fff; font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:20px; text-decoration:none;">🗑 Xóa</a>
+                </td>
             </tr>
         }
     </tbody>

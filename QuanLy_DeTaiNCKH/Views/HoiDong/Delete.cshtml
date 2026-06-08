@@ -1,0 +1,15 @@
+@model QuanLy_DeTaiNCKH.Models.HoiDongNghiemThu
+@{ ViewBag.Title = "Xóa hội đồng nghiệm thu"; }
+
+<h2>Xóa hội đồng nghiệm thu</h2>
+
+<div class="alert alert-warning">
+    Bạn có chắc muốn xóa hội đồng <strong>@Model.TenHoiDong</strong>?
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button class="btn btn-danger" type="submit">Xóa</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Hủy</a>
+}

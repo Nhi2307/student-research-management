@@ -1,0 +1,5 @@
+@model QuanLy_DeTaiNCKH.Models.BaoCaoTongKet
+@{ ViewBag.Title = "Xóa báo cáo tổng kết"; }
+<h2>Xóa báo cáo tổng kết</h2>
+<div class="alert alert-warning">Xóa báo cáo <strong>@Model.MaBaoCaoTongKet</strong>?</div>
+@using(Html.BeginForm()){ @Html.AntiForgeryToken() @Html.HiddenFor(m=>m.MaBaoCaoTongKet)<button class="btn btn-danger" type="submit">Xóa</button><a class="btn btn-light" href="@Url.Action("Index")">Hủy</a>}

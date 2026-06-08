@@ -1,4 +1,4 @@
-﻿@model QuanLy_DeTaiNCKH.Models.DeTai
+@model QuanLy_DeTaiNCKH.Models.DeTai
 @{ ViewBag.Title = "Thêm đề tài mới"; }
 
 <div style="max-width:680px;">
@@ -13,6 +13,7 @@
 
     @using (Html.BeginForm("Create", "DeTai", FormMethod.Post))
     {
+        @Html.AntiForgeryToken()
         <div style="background:white; border-radius:14px; padding:28px; box-shadow:0 2px 12px rgba(59,130,246,0.09);">
 
             <div class="mb-3">
@@ -44,13 +45,29 @@
             <div class="mb-3">
                 <label class="form-label">Trạng thái</label>
                 @Html.DropDownListFor(m => m.TrangThai,
-                    new SelectList(new[] { "Chờ duyệt", "Đã duyệt", "Đang thực hiện", "Hoàn thành", "Từ chối" }),
+                    new SelectList(new[]
+                    {
+                        new { Value = "DangChoDuyet", Text = "Chờ duyệt" },
+                        new { Value = "DaDuyet", Text = "Đã duyệt" },
+                        new { Value = "DangThucHien", Text = "Đang thực hiện" },
+                        new { Value = "HoanThanh", Text = "Hoàn thành" },
+                        new { Value = "TuChoi", Text = "Từ chối" }
+                    }, "Value", "Text"),
                     new { @class = "form-select" })
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Mã GV hướng dẫn</label>
-                @Html.TextBoxFor(m => m.MaGVHuongDan, new { @class = "form-control", placeholder = "VD: GV001 (để trống nếu chưa phân công)" })
+                <label class="form-label">Giảng viên hướng dẫn</label>
+                <select name="MaGVHuongDan" class="form-select">
+                    <option value="">-- Chưa phân công --</option>
+                    @if (ViewBag.GiangViens != null)
+                    {
+                        foreach (var gv in ViewBag.GiangViens as IEnumerable<QuanLy_DeTaiNCKH.Models.GiangVien>)
+                        {
+                            <option value="@gv.MaGV">@gv.MaGV - @gv.HoTen</option>
+                        }
+                    }
+                </select>
             </div>
 
             <div style="display:flex; gap:10px; margin-top:10px;">

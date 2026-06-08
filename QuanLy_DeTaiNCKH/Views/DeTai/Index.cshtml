@@ -1,4 +1,4 @@
-﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.DeTai>
+@model IEnumerable<QuanLy_DeTaiNCKH.Models.DeTai>
 @{ ViewBag.Title = "Đề tài"; }
 
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
@@ -58,6 +58,8 @@
                     <td>
                         <a href="@Url.Action("Edit","DeTai", new { id = item.MaDeTai })"
                            style="color:#2563eb; font-size:0.82rem; font-weight:600; text-decoration:none;">✏️ Sửa</a>
+                        <a href="@Url.Action("Delete","DeTai", new { id = item.MaDeTai })"
+                           style="color:#dc2626; font-size:0.82rem; font-weight:600; text-decoration:none; margin-left:10px;">🗑 Xóa</a>
                     </td>
                 }
             </tr>

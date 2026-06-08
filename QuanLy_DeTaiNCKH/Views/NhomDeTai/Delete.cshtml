@@ -1,0 +1,10 @@
+@model QuanLy_DeTaiNCKH.Models.NhomDeTai
+@{ ViewBag.Title = "Xóa nhóm đề tài"; }
+<h2>Xóa nhóm đề tài</h2>
+<div class="alert alert-warning">Xóa nhóm <strong>@Model.TenNhom</strong>?</div>
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.MaNhom)
+    <button class="btn btn-danger" type="submit">Xóa</button>
+    <a class="btn btn-light" href="@Url.Action("Index")">Hủy</a>
+}

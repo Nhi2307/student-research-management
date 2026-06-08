@@ -1,9 +1,21 @@
-﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.HoiDongNghiemThu>
+@model IEnumerable<QuanLy_DeTaiNCKH.Models.HoiDongNghiemThu>
 @{ ViewBag.Title = "Hội đồng"; }
 
-<h2>Hội đồng nghiệm thu</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Hội đồng nghiệm thu</h2>
+    <a class="btn btn-primary" href="@Url.Action("Create")">Thêm hội đồng</a>
+</div>
 
-<table class="table table-bordered">
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-bordered table-striped">
     <thead>
         <tr>
             <th>STT</th>
@@ -12,6 +24,8 @@
             <th>Chủ tịch</th>
             <th>Ngày nghiệm thu</th>
             <th>Địa điểm</th>
+            <th>Ghi chú</th>
+            <th>Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -22,9 +36,14 @@
                 <td>@(stt++)</td>
                 <td><strong>@item.MaHoiDong</strong></td>
                 <td>@item.TenHoiDong</td>
-                <td>@(item.ChuTich ?? "—")</td>
+                <td>@item.ChuTich - @(item.GiangVien != null ? item.GiangVien.HoTen : "")</td>
                 <td>@item.NgayNghiemThu.ToString("dd/MM/yyyy")</td>
-                <td>@(item.DiaDiem ?? "—")</td>
+                <td>@(item.DiaDiem ?? "-")</td>
+                <td>@(item.GhiChu ?? "-")</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = item.MaHoiDong })">Sửa</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = item.MaHoiDong })">Xóa</a>
+                </td>
             </tr>
         }
     </tbody>

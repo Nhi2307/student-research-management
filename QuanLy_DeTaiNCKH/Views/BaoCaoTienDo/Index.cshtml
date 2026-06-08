@@ -1,7 +1,25 @@
-﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.BaoCaoTienDo>
+@model IEnumerable<QuanLy_DeTaiNCKH.Models.BaoCaoTienDo>
 @{ ViewBag.Title = "Báo cáo tiến độ"; }
 
 <h2>Báo cáo tiến độ</h2>
+<div class="mb-3">
+    <a class="btn btn-primary" href="@Url.Action("Create","BaoCaoTienDo")">+ Thêm</a>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
 
 <table class="table table-bordered">
     <thead>
@@ -13,6 +31,7 @@
             <th>Điểm tiến độ</th>
             <th>Trạng thái</th>
             <th>Ngày nộp</th>
+            <th style="width:130px; text-align:center;">Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -27,6 +46,16 @@
                 <td>@(item.DiemTienDo?.ToString() ?? "—")</td>
                 <td>@(item.TrangThai ?? "—")</td>
                 <td>@(item.NgayNop.HasValue ? item.NgayNop.Value.ToString("dd/MM/yyyy") : "—")</td>
+                <td style="text-align:center; white-space:nowrap;">
+                    <a href="@Url.Action("Edit","BaoCaoTienDo", new { id = item.MaBaoCao })"
+                       style="display:inline-block; background:#f59e0b; color:#fff; font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:20px; text-decoration:none; margin-right:4px;">
+                        ✏️ Sửa
+                    </a>
+                    <a href="@Url.Action("Delete","BaoCaoTienDo", new { id = item.MaBaoCao })"
+                       style="display:inline-block; background:#ef4444; color:#fff; font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:20px; text-decoration:none;">
+                        🗑 Xóa
+                    </a>
+                </td>
             </tr>
         }
     </tbody>

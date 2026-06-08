@@ -1,0 +1,8 @@
+@model QuanLy_DeTaiNCKH.Models.BaoCaoTongKet
+@{ ViewBag.Title = "Sửa báo cáo tổng kết"; var deTais = ViewBag.DeTais as IEnumerable<QuanLy_DeTaiNCKH.Models.DeTai>; }
+<h2>Sửa báo cáo tổng kết</h2>
+@using(Html.BeginForm()){ @Html.AntiForgeryToken() @Html.HiddenFor(m=>m.MaBaoCaoTongKet)<div class="card p-4">
+<div class="mb-3"><label>Đề tài</label><select name="MaDeTai" class="form-select">@foreach(var d in deTais ?? Enumerable.Empty<QuanLy_DeTaiNCKH.Models.DeTai>()){<option value="@d.MaDeTai" @(d.MaDeTai==Model.MaDeTai?"selected":"")>@d.TenDeTai</option>}</select></div>
+<div class="mb-3"><label>File báo cáo</label><input name="TenFileBaoCao" class="form-control" value="@Model.TenFileBaoCao" /></div>
+<div class="mb-3"><label>File sản phẩm</label><input name="TenFileSanPham" class="form-control" value="@Model.TenFileSanPham" /></div>
+<button class="btn btn-primary" type="submit">Cập nhật</button></div>}

@@ -9,6 +9,42 @@ namespace QuanLyDeTaiNCKH.Controllers
     {
         private QuanLyDeTaiNCKHEntities db = new QuanLyDeTaiNCKHEntities();
 
+        private static string ChuanHoaTrangThai(string trangThai)
+        {
+            if (string.IsNullOrWhiteSpace(trangThai)) return "DaDangKy";
+            switch (trangThai)
+            {
+                case "Chờ duyệt":
+                    return "DangChoDuyet";
+                case "Đã duyệt":
+                    return "DaDuyet";
+                case "Đang thực hiện":
+                    return "DangThucHien";
+                case "Đã nộp báo cáo":
+                    return "DaNopBaoCao";
+                case "Đang nghiệm thu":
+                    return "DangNghiemThu";
+                case "Hoàn thành":
+                    return "HoanThanh";
+                case "Từ chối":
+                    return "TuChoi";
+                default:
+                    return trangThai;
+            }
+        }
+
+        private void GhiLichSuTrangThai(DeTai dt, string trangThaiCu, string trangThaiMoi)
+        {
+            db.LichSuTrangThaiDeTais.Add(new LichSuTrangThaiDeTai
+            {
+                MaDeTai = dt.MaDeTai,
+                TrangThaiCu = trangThaiCu,
+                TrangThaiMoi = trangThaiMoi,
+                NguoiThucHien = Session["HoTen"]?.ToString(),
+                NgayThayDoi = DateTime.Now
+            });
+        }
+
         private bool CoQuyenQuanLy()
         {
             var vt = Session["VaiTro"]?.ToString();
@@ -24,7 +60,8 @@ namespace QuanLyDeTaiNCKH.Controllers
         public ActionResult Create()
         {
             if (!CoQuyenQuanLy()) return RedirectToAction("Index");
-            return View(new DeTai { TrangThai = "Chờ duyệt", NamHoc = "2025-2026" });
+            ViewBag.GiangViens = db.GiangViens.OrderBy(g => g.HoTen).ToList();
+            return View(new DeTai { TrangThai = "DangChoDuyet", NamHoc = "2025-2026" });
         }
 
         // POST: Thêm mới
@@ -32,6 +69,7 @@ namespace QuanLyDeTaiNCKH.Controllers
         public ActionResult Create(DeTai model)
         {
             if (!CoQuyenQuanLy()) return RedirectToAction("Index");
+            ViewBag.GiangViens = db.GiangViens.OrderBy(g => g.HoTen).ToList();
 
             if (string.IsNullOrWhiteSpace(model.MaDeTai) || string.IsNullOrWhiteSpace(model.TenDeTai))
             {
@@ -46,7 +84,9 @@ namespace QuanLyDeTaiNCKH.Controllers
             }
 
             model.NgayDangKy = DateTime.Now;
+            model.TrangThai = ChuanHoaTrangThai(model.TrangThai);
             db.DeTais.Add(model);
+            GhiLichSuTrangThai(model, null, model.TrangThai);
             db.SaveChanges();
             TempData["Success"] = "Thêm đề tài thành công!";
             return RedirectToAction("Index");
@@ -56,6 +96,7 @@ namespace QuanLyDeTaiNCKH.Controllers
         public ActionResult Edit(string id)
         {
             if (!CoQuyenQuanLy()) return RedirectToAction("Index");
+            ViewBag.GiangViens = db.GiangViens.OrderBy(g => g.HoTen).ToList();
             var dt = db.DeTais.Find(id);
             if (dt == null) return HttpNotFound();
             return View(dt);
@@ -66,6 +107,7 @@ namespace QuanLyDeTaiNCKH.Controllers
         public ActionResult Edit(DeTai model)
         {
             if (!CoQuyenQuanLy()) return RedirectToAction("Index");
+            ViewBag.GiangViens = db.GiangViens.OrderBy(g => g.HoTen).ToList();
 
             var dt = db.DeTais.Find(model.MaDeTai);
             if (dt == null) return HttpNotFound();
@@ -74,8 +116,14 @@ namespace QuanLyDeTaiNCKH.Controllers
             dt.LinhVuc = model.LinhVuc;
             dt.MoTa = model.MoTa;
             dt.NamHoc = model.NamHoc;
-            dt.TrangThai = model.TrangThai;
+            var trangThaiCu = dt.TrangThai;
+            var trangThaiMoi = ChuanHoaTrangThai(model.TrangThai);
+            dt.TrangThai = trangThaiMoi;
             dt.MaGVHuongDan = model.MaGVHuongDan;
+            if (trangThaiCu != trangThaiMoi)
+            {
+                GhiLichSuTrangThai(dt, trangThaiCu, trangThaiMoi);
+            }
             db.SaveChanges();
             TempData["Success"] = "Cập nhật đề tài thành công!";
             return RedirectToAction("Index");
@@ -87,6 +135,27 @@ namespace QuanLyDeTaiNCKH.Controllers
             var dt = db.DeTais.Find(id);
             if (dt == null) return HttpNotFound();
             return View(dt);
+        }
+
+        public ActionResult Delete(string id)
+        {
+            if (!CoQuyenQuanLy()) return RedirectToAction("Index");
+            var dt = db.DeTais.Find(id);
+            if (dt == null) return HttpNotFound();
+            return View(dt);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteConfirmed(string id)
+        {
+            if (!CoQuyenQuanLy()) return RedirectToAction("Index");
+            var dt = db.DeTais.Find(id);
+            if (dt == null) return HttpNotFound();
+            db.DeTais.Remove(dt);
+            db.SaveChanges();
+            TempData["Success"] = "Xóa đề tài thành công!";
+            return RedirectToAction("Index");
         }
     }
 }

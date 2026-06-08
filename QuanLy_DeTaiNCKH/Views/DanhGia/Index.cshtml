@@ -1,17 +1,26 @@
-﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.DanhGiaHoiDong>
+@model IEnumerable<QuanLy_DeTaiNCKH.Models.DanhGiaHoiDong>
 @{ ViewBag.Title = "Đánh giá"; }
 
-<h2>Đánh giá hội đồng</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Đánh giá hội đồng</h2>
+    <a class="btn btn-primary" href="@Url.Action("Create")">Thêm đánh giá</a>
+</div>
 
-<table class="table table-bordered">
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-bordered table-striped">
     <thead>
         <tr>
             <th>STT</th>
-            <th>Mã hội đồng</th>
-            <th>Mã đề tài</th>
-            <th>Mã GV</th>
+            <th>Hội đồng</th>
+            <th>Đề tài</th>
+            <th>Giảng viên chấm</th>
             <th>Điểm</th>
             <th>Nhận xét</th>
+            <th>Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -20,11 +29,15 @@
         {
             <tr>
                 <td>@(stt++)</td>
-                <td>@item.MaHoiDong</td>
-                <td>@item.MaDeTai</td>
-                <td>@item.MaGV</td>
-                <td><strong>@item.Diem</strong></td>
-                <td>@(item.NhanXet ?? "—")</td>
+                <td>@item.MaHoiDong - @(item.HoiDongNghiemThu != null ? item.HoiDongNghiemThu.TenHoiDong : "")</td>
+                <td>@item.MaDeTai - @(item.DeTai != null ? item.DeTai.TenDeTai : "")</td>
+                <td>@item.MaGV - @(item.GiangVien != null ? item.GiangVien.HoTen : "")</td>
+                <td><strong>@item.Diem.ToString("0.##")</strong></td>
+                <td>@(item.NhanXet ?? "-")</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { maHoiDong = item.MaHoiDong, maDeTai = item.MaDeTai, maGV = item.MaGV })">Sửa</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { maHoiDong = item.MaHoiDong, maDeTai = item.MaDeTai, maGV = item.MaGV })">Xóa</a>
+                </td>
             </tr>
         }
     </tbody>

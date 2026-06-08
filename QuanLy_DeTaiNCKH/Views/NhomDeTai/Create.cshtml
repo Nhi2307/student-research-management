@@ -1,0 +1,11 @@
+@model QuanLy_DeTaiNCKH.Models.NhomDeTai
+@{ ViewBag.Title = "Thêm nhóm đề tài"; var deTais = ViewBag.DeTais as IEnumerable<QuanLy_DeTaiNCKH.Models.DeTai>; }
+<h2>Thêm nhóm đề tài</h2>
+@if (ViewBag.Error != null) { <div class="alert alert-danger">@ViewBag.Error</div> }
+@using (Html.BeginForm()) {
+@Html.AntiForgeryToken()
+<div class="card p-4">
+    <div class="mb-3"><label>Tên nhóm</label><input name="TenNhom" class="form-control" /></div>
+    <div class="mb-3"><label>Đề tài</label><select name="MaDeTai" class="form-select"><option value="">-- chọn --</option>@foreach(var d in deTais ?? Enumerable.Empty<QuanLy_DeTaiNCKH.Models.DeTai>()){<option value="@d.MaDeTai">@d.TenDeTai</option>}</select></div>
+    <button class="btn btn-primary" type="submit">Lưu</button>
+</div>}

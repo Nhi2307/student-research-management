@@ -1,0 +1,16 @@
+@model QuanLy_DeTaiNCKH.Models.DeTai
+@{ ViewBag.Title = "Xóa đề tài"; }
+
+<h2>Xóa đề tài</h2>
+
+<div class="alert alert-warning">
+    Bạn có chắc chắn muốn xóa đề tài <strong>@Model.TenDeTai</strong> không?
+</div>
+
+@using (Html.BeginForm("Delete", "DeTai", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.MaDeTai)
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a href="@Url.Action("Index", "DeTai")" class="btn btn-light">Hủy</a>
+}

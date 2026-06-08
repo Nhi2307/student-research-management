@@ -1,17 +1,40 @@
-﻿@model IEnumerable<QuanLy_DeTaiNCKH.Models.KetQuaNghiemThu>
+@model IEnumerable<QuanLy_DeTaiNCKH.Models.KetQuaNghiemThu>
+@functions {
+    public string HienThiXepLoai(string value)
+    {
+        switch (value)
+        {
+            case "XuatSac": return "Xuất sắc";
+            case "Tot": return "Tốt";
+            case "Kha": return "Khá";
+            case "Dat": return "Đạt";
+            case "KhongDat": return "Không đạt";
+            default: return "-";
+        }
+    }
+}
 @{ ViewBag.Title = "Kết quả"; }
 
-<h2>Kết quả nghiệm thu</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Kết quả nghiệm thu</h2>
+    <a class="btn btn-primary" href="@Url.Action("Create")">Thêm kết quả</a>
+</div>
 
-<table class="table table-bordered">
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-bordered table-striped">
     <thead>
         <tr>
             <th>STT</th>
             <th>Mã kết quả</th>
-            <th>Mã đề tài</th>
+            <th>Đề tài</th>
             <th>Điểm trung bình</th>
             <th>Xếp loại</th>
             <th>Ngày cập nhật</th>
+            <th>Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -21,10 +44,14 @@
             <tr>
                 <td>@(stt++)</td>
                 <td><strong>@item.MaKetQua</strong></td>
-                <td>@item.MaDeTai</td>
-                <td><strong>@(item.DiemTrungBinh?.ToString("0.0") ?? "—")</strong></td>
-                <td>@(item.XepLoai ?? "—")</td>
-                <td>@(item.NgayCapNhat.HasValue ? item.NgayCapNhat.Value.ToString("dd/MM/yyyy") : "—")</td>
+                <td>@item.MaDeTai - @(item.DeTai != null ? item.DeTai.TenDeTai : "")</td>
+                <td><strong>@(item.DiemTrungBinh.HasValue ? item.DiemTrungBinh.Value.ToString("0.##") : "-")</strong></td>
+                <td>@HienThiXepLoai(item.XepLoai)</td>
+                <td>@(item.NgayCapNhat.HasValue ? item.NgayCapNhat.Value.ToString("dd/MM/yyyy HH:mm") : "-")</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = item.MaKetQua })">Sửa</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = item.MaKetQua })">Xóa</a>
+                </td>
             </tr>
         }
     </tbody>
