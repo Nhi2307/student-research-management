@@ -43,6 +43,18 @@ namespace QuanLyDeTaiNCKH.Controllers
                 return View(model);
             }
             db.NhomDeTais.Add(new NhomDeTai { TenNhom = model.TenNhom.Trim(), MaDeTai = model.MaDeTai, NgayTao = System.DateTime.Now, SoLuongThanhVien = model.SoLuongThanhVien });
+            
+            // Tự động tạo Báo cáo tiến độ và Báo cáo tổng kết
+            db.BaoCaoTienDoes.Add(new BaoCaoTienDo { 
+                MaDeTai = model.MaDeTai, 
+                KyBaoCao = "", 
+                NoiDungBaoCao = "", 
+                TrangThai = "DaNop" 
+            });
+            db.BaoCaoTongKets.Add(new BaoCaoTongKet { 
+                MaDeTai = model.MaDeTai 
+            });
+
             db.SaveChanges();
             return RedirectToAction("Index");
         }

@@ -1,4 +1,4 @@
-﻿using QuanLy_DeTaiNCKH.Models;
+using QuanLy_DeTaiNCKH.Models;
 using System;
 using System.Linq;
 using System.Web.Mvc;
@@ -60,7 +60,6 @@ namespace QuanLyDeTaiNCKH.Controllers
         public ActionResult Create()
         {
             if (!CoQuyenQuanLy()) return RedirectToAction("Index");
-            ViewBag.GiangViens = db.GiangViens.OrderBy(g => g.HoTen).ToList();
             return View(new DeTai { TrangThai = "DangChoDuyet", NamHoc = "2025-2026" });
         }
 
@@ -69,7 +68,6 @@ namespace QuanLyDeTaiNCKH.Controllers
         public ActionResult Create(DeTai model)
         {
             if (!CoQuyenQuanLy()) return RedirectToAction("Index");
-            ViewBag.GiangViens = db.GiangViens.OrderBy(g => g.HoTen).ToList();
 
             if (string.IsNullOrWhiteSpace(model.MaDeTai) || string.IsNullOrWhiteSpace(model.TenDeTai))
             {

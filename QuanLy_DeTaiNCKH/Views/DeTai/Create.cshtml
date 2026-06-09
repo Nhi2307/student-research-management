@@ -56,19 +56,6 @@
                     new { @class = "form-select" })
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Giảng viên hướng dẫn</label>
-                <select name="MaGVHuongDan" class="form-select">
-                    <option value="">-- Chưa phân công --</option>
-                    @if (ViewBag.GiangViens != null)
-                    {
-                        foreach (var gv in ViewBag.GiangViens as IEnumerable<QuanLy_DeTaiNCKH.Models.GiangVien>)
-                        {
-                            <option value="@gv.MaGV">@gv.MaGV - @gv.HoTen</option>
-                        }
-                    }
-                </select>
-            </div>
 
             <div style="display:flex; gap:10px; margin-top:10px;">
                 <button type="submit"
