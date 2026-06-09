@@ -7,5 +7,14 @@
 <div class="card p-4">
     <div class="mb-3"><label>Tên nhóm</label><input name="TenNhom" class="form-control" /></div>
     <div class="mb-3"><label>Đề tài</label><select name="MaDeTai" class="form-select"><option value="">-- chọn --</option>@foreach(var d in deTais ?? Enumerable.Empty<QuanLy_DeTaiNCKH.Models.DeTai>()){<option value="@d.MaDeTai">@d.TenDeTai</option>}</select></div>
+    <div class="mb-3">
+        <label>Số lượng thành viên</label>
+        <select name="SoLuongThanhVien" class="form-select">
+            <option value="">-- chọn --</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select>
+    </div>
     <button class="btn btn-primary" type="submit">Lưu</button>
 </div>}

@@ -121,6 +121,7 @@
           <ScalarProperty Name="TenNhom" ColumnName="TenNhom" />
           <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
           <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+          <ScalarProperty Name="SoLuongThanhVien" ColumnName="SoLuongThanhVien" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>

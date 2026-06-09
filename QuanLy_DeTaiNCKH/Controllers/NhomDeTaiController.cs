@@ -42,7 +42,7 @@ namespace QuanLyDeTaiNCKH.Controllers
                 ViewBag.Error = "Đề tài này đã có nhóm đề tài.";
                 return View(model);
             }
-            db.NhomDeTais.Add(new NhomDeTai { TenNhom = model.TenNhom.Trim(), MaDeTai = model.MaDeTai, NgayTao = System.DateTime.Now });
+            db.NhomDeTais.Add(new NhomDeTai { TenNhom = model.TenNhom.Trim(), MaDeTai = model.MaDeTai, NgayTao = System.DateTime.Now, SoLuongThanhVien = model.SoLuongThanhVien });
             db.SaveChanges();
             return RedirectToAction("Index");
         }
@@ -66,6 +66,7 @@ namespace QuanLyDeTaiNCKH.Controllers
             if (item == null) return HttpNotFound();
             item.TenNhom = model.TenNhom;
             if (!string.IsNullOrWhiteSpace(model.MaDeTai)) item.MaDeTai = model.MaDeTai;
+            item.SoLuongThanhVien = model.SoLuongThanhVien;
             db.SaveChanges();
             return RedirectToAction("Index");
         }

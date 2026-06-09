@@ -122,6 +122,7 @@
     <Property Name="TenNhom" Type="nvarchar" MaxLength="100" />
     <Property Name="MaDeTai" Type="varchar" MaxLength="20" Nullable="false" />
     <Property Name="NgayTao" Type="datetime" />
+    <Property Name="SoLuongThanhVien" Type="int" />
   </EntityType>
   <EntityType Name="SinhVien">
     <Key>

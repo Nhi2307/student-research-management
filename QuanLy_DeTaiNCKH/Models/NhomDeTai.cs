@@ -24,6 +24,7 @@ namespace QuanLy_DeTaiNCKH.Models
         public string TenNhom { get; set; }
         public string MaDeTai { get; set; }
         public Nullable<System.DateTime> NgayTao { get; set; }
+        public Nullable<int> SoLuongThanhVien { get; set; }
     
         public virtual DeTai DeTai { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

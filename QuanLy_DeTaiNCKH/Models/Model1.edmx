@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
   <!-- EF Runtime content -->
   <edmx:Runtime>
@@ -127,6 +127,7 @@
           <Property Name="TenNhom" Type="nvarchar" MaxLength="100" />
           <Property Name="MaDeTai" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="NgayTao" Type="datetime" />
+          <Property Name="SoLuongThanhVien" Type="int" />
         </EntityType>
         <EntityType Name="SinhVien">
           <Key>
@@ -686,6 +687,7 @@
           <Property Name="TenNhom" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="MaDeTai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="NgayTao" Type="DateTime" Precision="3" />
+          <Property Name="SoLuongThanhVien" Type="Int32" />
           <NavigationProperty Name="DeTai" Relationship="Self.FK__NhomDeTai__MaDeT__6C190EBB" FromRole="NhomDeTai" ToRole="DeTai" />
           <NavigationProperty Name="ThanhVienNhoms" Relationship="Self.FK__ThanhVien__MaNho__71D1E811" FromRole="NhomDeTai" ToRole="ThanhVienNhom" />
         </EntityType>
@@ -1205,6 +1207,7 @@
                 <ScalarProperty Name="TenNhom" ColumnName="TenNhom" />
                 <ScalarProperty Name="MaDeTai" ColumnName="MaDeTai" />
                 <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+                <ScalarProperty Name="SoLuongThanhVien" ColumnName="SoLuongThanhVien" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

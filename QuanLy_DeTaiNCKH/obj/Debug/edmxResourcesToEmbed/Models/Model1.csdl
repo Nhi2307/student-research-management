@@ -142,6 +142,7 @@
     <Property Name="TenNhom" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
     <Property Name="MaDeTai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
     <Property Name="NgayTao" Type="DateTime" Precision="3" />
+    <Property Name="SoLuongThanhVien" Type="Int32" />
     <NavigationProperty Name="DeTai" Relationship="Self.FK__NhomDeTai__MaDeT__6C190EBB" FromRole="NhomDeTai" ToRole="DeTai" />
     <NavigationProperty Name="ThanhVienNhoms" Relationship="Self.FK__ThanhVien__MaNho__71D1E811" FromRole="NhomDeTai" ToRole="ThanhVienNhom" />
   </EntityType>
